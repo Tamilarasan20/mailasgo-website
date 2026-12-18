@@ -1,0 +1,121 @@
+{
+  "fromPrice": "$15",
+  "fromEmails": "20,000",
+  "bestRate": "$0.23",
+  "dearestRateCents": 75,
+  "freeMonths": 2,
+  "packs": [
+    {
+      "key": "15",
+      "emails": "20,000",
+      "emailsShort": "20K",
+      "price": "$15",
+      "barLabel": "$15",
+      "perThousand": "$0.75",
+      "href": "/billing/credits?pack=15",
+      "bar": 0.14285714285714285
+    },
+    {
+      "key": "35",
+      "emails": "75,000",
+      "emailsShort": "75K",
+      "price": "$35",
+      "barLabel": "$35",
+      "perThousand": "$0.47",
+      "href": "/billing/credits?pack=35",
+      "bar": 0.2857142857142857
+    },
+    {
+      "key": "69",
+      "emails": "200,000",
+      "emailsShort": "200K",
+      "price": "$69",
+      "barLabel": "$69",
+      "perThousand": "$0.35",
+      "href": "/billing/credits?pack=69",
+      "bar": 0.42857142857142855
+    },
+    {
+      "key": "129",
+      "emails": "500,000",
+      "emailsShort": "500K",
+      "price": "$129",
+      "barLabel": "$129",
+      "perThousand": "$0.26",
+      "href": "/billing/credits?pack=129",
+      "bar": 0.5714285714285714
+    },
+    {
+      "key": "229",
+      "emails": "1,000,000",
+      "emailsShort": "1M",
+      "price": "$229",
+      "barLabel": "$229",
+      "perThousand": "$0.23",
+      "href": "/billing/credits?pack=229",
+      "bar": 0.7142857142857143
+    },
+    {
+      "key": "2m",
+      "monthly": true,
+      "isCurrent": false,
+      "emails": "2,000,000",
+      "emailsShort": "2M",
+      "price": "$349",
+      "barLabel": "$349",
+      "perThousand": "$0.17",
+      "href": "/billing/plan?plan=2m&interval=month",
+      "periods": {
+        "month": {
+          "price": "$349",
+          "monthly": "$349",
+          "perThousand": "$0.17",
+          "href": "/billing/plan?plan=2m&interval=month"
+        },
+        "year": null
+      },
+      "bar": 0.8571428571428571
+    },
+    {
+      "key": "5m",
+      "monthly": true,
+      "isCurrent": false,
+      "emails": "5,000,000",
+      "emailsShort": "5M",
+      "price": "$799",
+      "barLabel": "$799",
+      "perThousand": "$0.16",
+      "href": "/billing/plan?plan=5m&interval=month",
+      "periods": {
+        "month": {
+          "price": "$799",
+          "monthly": "$799",
+          "perThousand": "$0.16",
+          "href": "/billing/plan?plan=5m&interval=month"
+        },
+        "year": null
+      },
+      "bar": 1
+    }
+  ],
+  "limits": {
+    "pause": {
+      "bounceRate": 0.025,
+      "complaintRate": 0.0008
+    },
+    "block": {
+      "bounceRate": 0.05,
+      "complaintRate": 0.003
+    }
+  },
+  "firstSend": {
+    "emails": 1000,
+    "nextShare": 0.3
+  },
+  "gmailFirstDay": 2000,
+  "publishFrom": {
+    "senders": 3,
+    "emails": 1000
+  },
+  "stats": null
+}
