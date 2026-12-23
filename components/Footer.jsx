@@ -23,7 +23,14 @@ const COLUMNS = [
 			{ href: SOURCE_URL, label: "Source code" },
 		],
 	},
-	{ title: "Contact", links: [{ href: "mailto:hello@mailasgo.com", label: "hello@mailasgo.com" }] },
+	{
+		title: "Company",
+		links: [
+			{ href: "mailto:hello@mailasgo.com", label: "hello@mailasgo.com" },
+			{ href: "/privacy", label: "Privacy" },
+			{ href: "/terms", label: "Terms" },
+		],
+	},
 ];
 
 const linkClass = "text-foreground/80 transition-colors hover:text-foreground";
