@@ -192,7 +192,7 @@ function Pricing({ data }) {
 const getQuestions = (data) => [
 	[
 		"How do you keep my emails out of spam?",
-		"Every email is signed with DKIM, SPF and DMARC and carries a one-click unsubscribe. A first send to new contacts goes out in steps and stops if bounces climb, and readers who stopped opening are cleaned out of your list.",
+		"Every email is signed with DKIM, SPF and DMARC and carries a one-click unsubscribe. A first send to new contacts goes out in steps and stops if bounces climb, and readers who stopped opening are cleaned out of your list. New newsletters start with double opt-in on, so people join only after they confirm by email. We also approve every new account's first campaign by hand.",
 	],
 	[
 		"Why do you charge per email and not per subscriber?",
@@ -205,7 +205,7 @@ const getQuestions = (data) => [
 		"How does it work with my AI agent?",
 		"MailAsGo has an MCP server and a full API. ChatGPT and Claude connect with your MailAsGo sign-in; coding agents like Cursor and Codex use an API key. Your agent can write, schedule and send campaigns, manage contacts and read the stats.",
 	],
-	["Can I bring my list from another platform?", "Yes. Export a CSV from beehiiv, Substack, Mailchimp or anywhere else and import it. Addresses that can't receive email are left out, and your first send goes out in steps."],
+	["Can I bring my list from another platform?", "Yes. Export a CSV from beehiiv, Substack, Mailchimp or anywhere else and import it. Everyone on it must have agreed to get your newsletter: you confirm that and say how they signed up. Addresses that can't receive email are left out, and your first send goes out in steps."],
 	["Do I need my own domain?", "You can start without one. Sending from your own domain is best for deliverability, and we show you each DNS record to add and check it for you."],
 	["What happens when I run out of credits?", "Nothing is lost. Your list, drafts and website stay as they are, and sending waits until you buy more credits."],
 	[

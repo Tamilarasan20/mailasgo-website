@@ -1,6 +1,9 @@
 import ButtonThemeToggle from "@/components/ButtonThemeToggle";
+import FormNews from "@/components/FormNews";
 import Link from "@/components/LinkSite";
 import LogoWordmark from "@/components/LogoWordmark";
+import { COMPANY } from "@/lib/legal";
+import { getNews } from "@/lib/newsletter";
 import { SOURCE_URL } from "@/lib/urls";
 
 const COLUMNS = [
@@ -36,9 +39,11 @@ const COLUMNS = [
 const linkClass = "text-foreground/80 transition-colors hover:text-foreground";
 
 export default function Footer() {
+	const news = getNews();
 	return (
 		<footer className="border-t border-border/60">
 			<div className="mx-auto max-w-(--site-width) px-4 pt-12 pb-8 sm:px-6 lg:px-8">
+				{news && <FormNews news={news} />}
 				<div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_auto]">
 					<div className="flex flex-col items-start gap-4">
 						<LogoWordmark href="/" className="-ml-1 rounded-lg px-1 py-1" />
@@ -67,7 +72,10 @@ export default function Footer() {
 						))}
 					</nav>
 				</div>
-				<div className="mt-12 flex justify-end border-t border-border/60 pt-6">
+				<div className="mt-12 flex items-center justify-between gap-6 border-t border-border/60 pt-6">
+					<address className="text-sm text-pretty text-muted-foreground not-italic">
+						{COMPANY.name}, {COMPANY.address}
+					</address>
 					<ButtonThemeToggle />
 				</div>
 			</div>
