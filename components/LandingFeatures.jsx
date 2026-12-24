@@ -28,10 +28,10 @@ export default function LandingFeatures() {
 			<Card half title="Website" href="/help/website" text="Every issue gets its own page that search engines can find.">
 				<MockWebsite />
 			</Card>
-			<Card half title="Signup forms and API" href="/help/api-and-ai" text="Grow your list from your website, your own site or your code." chips={[[MailCheck, "Double opt-in"], [Sparkles, "Welcome email"]]}>
+			<Card half title="Signup forms and API" href="/help/api-and-ai" text="Grow your list from your website, your own site or your code. Double opt-in is on by default for new newsletters." chips={[[MailCheck, "Double opt-in"], [Sparkles, "Welcome email"]]}>
 				<MockSignup />
 			</Card>
-			<Card half title="Import" href="/help/importing-contacts" text="Bring your list from any platform as a CSV, in about a minute.">
+			<Card half title="Import" href="/help/importing-contacts" text="Bring your list from any platform as a CSV. Only people who agreed to get your newsletter: every import asks you to confirm it and say how they signed up.">
 				<MockImport />
 			</Card>
 			<Card half title="Contacts" href="/help/contacts" text="Each reader's page: what they opened and clicked, their tags and fields." chips={[[Tag, "Tags"], [TextCursorInput, "Fields"], [Users, "Segments"]]}>

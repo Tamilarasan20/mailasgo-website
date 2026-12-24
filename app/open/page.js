@@ -1,5 +1,5 @@
 import Link from "@/components/LinkSite";
-import { ArrowRight, BadgeCheck, ListChecks, ShieldBan, Timer } from "lucide-react";
+import { ArrowRight, BadgeCheck, Ban, FileCheck, ListChecks, MailCheck, ShieldBan, Timer, UserCheck } from "lucide-react";
 import ChartWeeks from "@/components/ChartWeeks";
 import SectionTitle from "@/components/SectionTitle";
 import { Button } from "@/components/ui/button";
@@ -37,7 +37,7 @@ function Numbers({ data }) {
 				[formatSmallPercent(stats.complaintRate), "Spam complaint rate", "Marked as spam, out of emails sent"],
 			]
 		: [
-				[formatPercent(pause.bounceRate), "Bounce limit", "A send with more hard bounces pauses on its own"],
+				[formatPercent(pause.bounceRate), "Bounce limit", "A send that reaches it in hard bounces pauses on its own"],
 				[formatPercent(pause.complaintRate), "Spam complaint limit", "Under the 0.1% Gmail asks senders to stay below"],
 				[formatNumber(firstSend.emails), "New contacts tested first", "The rest wait until their results are in"],
 			];
@@ -191,10 +191,28 @@ function Protection({ data }) {
 			"/help/sender-addresses",
 		],
 		[
+			MailCheck,
+			"Signups confirm by email",
+			"Double opt-in is on by default for new newsletters: people get an email with a link, and only join once they click it. An owner can turn it off.",
+			"/help/contacts",
+		],
+		[
+			FileCheck,
+			"Imports need permission",
+			"Everyone on an imported list must have agreed to get that newsletter. The owner has to confirm it and say how they signed up, and we keep both answers with the import.",
+			"/help/importing-contacts",
+		],
+		[
 			ListChecks,
 			"Bad addresses stay out",
 			"Imports leave out typos like gmial.com, spam traps, throwaway inboxes and domains that can't receive email.",
 			"/help/importing-contacts",
+		],
+		[
+			UserCheck,
+			"We approve the first campaign",
+			"A new account's first campaign waits until a person at MailAsGo has looked at it and let it go out.",
+			"/help/sending",
 		],
 		[
 			Timer,
@@ -205,14 +223,20 @@ function Protection({ data }) {
 		[
 			ShieldBan,
 			"Bad sends get stopped",
-			`A send pauses past ${formatPercent(pause.bounceRate)} bounces or ${formatPercent(pause.complaintRate)} spam complaints. Past ${formatPercent(block.bounceRate)} or ${formatPercent(block.complaintRate)}, the account is blocked until we look at it.`,
+			`A send pauses at ${formatPercent(pause.bounceRate)} hard bounces, or past ${formatPercent(pause.complaintRate)} spam complaints. Past ${formatPercent(block.bounceRate)} or ${formatPercent(block.complaintRate)}, the account is blocked until we look at it.`,
 			"/help/deliverability",
+		],
+		[
+			Ban,
+			"Left means left",
+			"Addresses that bounced, complained or unsubscribed can't be put back by an owner, and neither can known spam traps. Someone who unsubscribed can only come back by signing up again and confirming by email.",
+			"/help/contacts",
 		],
 	];
 	return (
 		<section id="protection" className="scroll-mt-20 px-4 py-10 sm:px-6 lg:px-8">
 			<div className="mx-auto max-w-6xl rounded-3xl border border-border/70 bg-card px-5 py-16 sm:px-12 sm:py-20">
-				<SectionTitle title="How we keep your emails out of spam">On for every newsletter, from the first send.</SectionTitle>
+				<SectionTitle title="How we keep your emails out of spam">Built in, from the first signup to the last send.</SectionTitle>
 				<ul className="mx-auto grid max-w-5xl gap-px overflow-hidden rounded-2xl border border-border/70 bg-border/70 md:grid-cols-2">
 					{items.map(([Icon, title, text, href]) => (
 						<li key={title} className="flex flex-col items-start bg-card p-6 sm:p-8">
