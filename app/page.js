@@ -206,7 +206,7 @@ const getQuestions = (data) => [
 		"MailAsGo has an MCP server and a full API. ChatGPT and Claude connect with your MailAsGo sign-in; coding agents like Cursor and Codex use an API key. Your agent can write, schedule and send campaigns, manage contacts and read the stats.",
 	],
 	["Can I bring my list from another platform?", "Yes. Export a CSV from beehiiv, Substack, Mailchimp or anywhere else and import it. Addresses that can't receive email are left out, and your first send goes out in steps."],
-	["Do I need my own domain?", "You can start without one. Sending from your own domain is best for deliverability, and we show you each DNS record to add and check it for you."],
+	["Do I need my own domain?", "Yes, you send from your own domain. We show you each DNS record to add and check it for you."],
 	["What happens when I run out of credits?", "Nothing is lost. Your list, drafts and website stay as they are, and sending waits until you buy more credits."],
 	[
 		"What are the monthly plans for?",

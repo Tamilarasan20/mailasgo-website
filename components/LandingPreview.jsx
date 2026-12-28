@@ -757,9 +757,9 @@ function PanelAutomations() {
 }
 
 const SCREENS = {
-	write: { url: "mailasgo.com/campaigns/7c2e1a", nav: "Campaigns", Panel: PanelWrite },
-	schedule: { url: "mailasgo.com/campaigns/7c2e1a", nav: "Campaigns", Panel: PanelSchedule },
-	stats: { url: "mailasgo.com/", nav: "Overview", Panel: PanelStats },
-	website: { url: "growth.mailasgo.com", nav: null, Panel: PanelWebsite },
-	automations: { url: "mailasgo.com/automations/welcome", nav: "Automations", Panel: PanelAutomations },
+	write: { url: "app.mailasgo.com/campaigns/7c2e1a", nav: "Campaigns", Panel: PanelWrite },
+	schedule: { url: "app.mailasgo.com/campaigns/7c2e1a", nav: "Campaigns", Panel: PanelSchedule },
+	stats: { url: "app.mailasgo.com/", nav: "Overview", Panel: PanelStats },
+	website: { url: "app.mailasgo.com/archive/growth", nav: null, Panel: PanelWebsite },
+	automations: { url: "app.mailasgo.com/automations/welcome", nav: "Automations", Panel: PanelAutomations },
 };

@@ -143,7 +143,7 @@ function MockWebsite() {
 						<span key={index} className="size-2 rounded-full bg-muted-foreground/25" />
 					))}
 				</span>
-				<span className="mx-auto font-mono text-[10px] text-muted-foreground">growth.mailasgo.com</span>
+				<span className="mx-auto font-mono text-[10px] text-muted-foreground">app.mailasgo.com/archive/growth</span>
 			</p>
 			<div className="p-4 text-center">
 				<p className="font-display text-xl">The Growth Letter</p>
@@ -274,11 +274,6 @@ function MockDomain() {
 	return (
 		<div className={cn(box, "p-3 text-xs")}>
 			<p className="text-muted-foreground">From</p>
-			<p className="mt-2 flex items-center gap-2 rounded-lg border border-border/70 px-3 py-2.5 text-muted-foreground">
-				<span className="size-3 rounded-full border border-muted-foreground/50" />
-				hello@growth.mailasgo.com
-				<span className="ml-auto">Shared</span>
-			</p>
 			<p className="mt-2 flex items-center gap-2 rounded-lg border border-foreground px-3 py-2.5">
 				<span className="size-3 rounded-full border-4 border-foreground" />
 				hello@growthletter.com
