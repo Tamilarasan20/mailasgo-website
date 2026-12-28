@@ -60,6 +60,7 @@ const SECTIONS = [
 			<p>You can only email people who agreed to get your newsletter. You must:</p>
 			<ul>
 				<li>be able to show how each person signed up</li>
+				<li>confirm, each time you import a list, that everyone on it agreed to get your newsletter, and say how they signed up</li>
 				<li>never use bought, rented, shared or scraped lists</li>
 				<li>say honestly who you are, with a working postal address where the law asks for one</li>
 				<li>keep the unsubscribe link, and never email people who left</li>
@@ -81,7 +82,8 @@ const SECTIONS = [
 		<>
 			<p>
 				Bad sending by one account hurts delivery for everyone. So we check emails before and while they go out, automatically and sometimes by hand. We can hold or
-				pause a send, send a first issue in steps, or stop emailing addresses that bounce or complain.
+				pause a send, send a first issue in steps, or stop emailing addresses that bounce or complain. A new account&apos;s first campaign waits until a person
+				approves it.
 			</p>
 			<p>
 				We can block an account that breaks these terms, gets too many bounces or spam complaints, or puts others at risk. We tell you when we do. If you think we got

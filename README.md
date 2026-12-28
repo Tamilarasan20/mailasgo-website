@@ -17,6 +17,8 @@ npm run dev
 | --- | --- | --- |
 | `NEXT_PUBLIC_APP_URL` | The app's address, like `https://app.mailasgo.com` | The app's Railway address |
 | `SITE_URL` | This site's address | The Vercel project's production domain |
+| `NEXT_PUBLIC_NEWS_FORM_ID` | The ID of MailAsGo News's signup form in the app. Turn the form on there, with no list of allowed sites | No signup form in the footer |
+| `NEXT_PUBLIC_NEWS_FREQUENCY` | How often MailAsGo News goes out, as the form says it, like `once a month` | No signup form in the footer |
 
 There are no secrets here, and none should be added.
 

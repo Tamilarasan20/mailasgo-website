@@ -100,7 +100,7 @@
   ],
   "limits": {
     "pause": {
-      "bounceRate": 0.025,
+      "bounceRate": 0.02,
       "complaintRate": 0.0008
     },
     "block": {

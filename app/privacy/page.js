@@ -21,7 +21,7 @@ const SECTIONS = [
 			</p>
 			<p>
 				<strong>If you subscribe to a newsletter sent with MailAsGo</strong>, its owner decides how your data is used. We only handle it for them. Ask
-				the owner first about your data, or write to us and we&apos;ll pass it on.
+				the owner first about your data, or write to us and we&apos;ll pass it on. MailAsGo News is our own newsletter, so for that one the owner is us.
 			</p>
 		</>,
 	],
@@ -59,6 +59,7 @@ const SECTIONS = [
 				<li>the email address, and the name, tags and other details the owner adds or asks for</li>
 				<li>when and how the person signed up, confirmed or unsubscribed, and sometimes their country</li>
 				<li>which emails they got, and when they opened them or clicked a link</li>
+				<li>for an imported list, how the owner says its people signed up, when it was imported and by whom</li>
 			</ul>
 			<p>
 				Opens are counted with a small image in the email, and clicks with links that pass through MailAsGo. Blocking images in your email app stops most
