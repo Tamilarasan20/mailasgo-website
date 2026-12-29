@@ -4,30 +4,30 @@ import { useEffect, useState } from "react";
 import Script from "next/script";
 import Link from "@/components/LinkSite";
 import { Button } from "@/components/ui/button";
-import { saveCookieChoice, useAnalyticsState } from "@/lib/use-cookie-choice";
+import { saveCookieChoice, useAnalyticsAllowed } from "@/lib/use-cookie-choice";
 
 const OPEN_EVENT = "cookie-choice-open";
 
-// The analytics, once this visitor may be counted, and the question where it has to be asked first. Privacy
-// (app/privacy) says what it collects.
+// The analytics, unless this visitor said no, and the question once the footer's button opens it. Privacy (app/privacy)
+// says what it collects.
 export default function CookieChoice() {
-	const state = useAnalyticsState();
-	const [isReopened, setIsReopened] = useState(false);
+	const isAllowed = useAnalyticsAllowed();
+	const [isOpen, setIsOpen] = useState(false);
 
 	useEffect(() => {
-		const open = () => setIsReopened(true);
+		const open = () => setIsOpen(true);
 		window.addEventListener(OPEN_EVENT, open);
 		return () => window.removeEventListener(OPEN_EVENT, open);
 	}, []);
 
-	function choose(isAllowed) {
-		setIsReopened(false);
-		saveCookieChoice(isAllowed);
+	function choose(answer) {
+		setIsOpen(false);
+		saveCookieChoice(answer);
 	}
 
 	return (
 		<>
-			{state === "on" && (
+			{isAllowed && (
 				<Script
 					defer
 					data-website-id="0l2q3b422c0i4q1j"
@@ -35,7 +35,7 @@ export default function CookieChoice() {
 					strategy="afterInteractive"
 				/>
 			)}
-			{(state === "ask" || isReopened) && (
+			{isOpen && (
 				<section
 					aria-label="Cookies"
 					className="fixed inset-x-4 bottom-4 z-40 flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 text-sm text-card-foreground shadow-lg sm:right-auto sm:max-w-sm"
