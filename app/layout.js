@@ -1,6 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
 import { ThemeProvider } from "next-themes";
+import CookieChoice from "@/components/CookieChoice";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -34,13 +34,7 @@ export default function RootLayout({ children }) {
 						</div>
 					</TooltipProvider>
 				</ThemeProvider>
-				{/* Privacy (app/privacy) says what it collects. */}
-				<Script
-					defer
-					data-website-id="0l2q3b422c0i4q1j"
-					src="https://minilytics.loraloop.workers.dev/js/script.js"
-					strategy="afterInteractive"
-				/>
+				<CookieChoice />
 			</body>
 		</html>
 	);
