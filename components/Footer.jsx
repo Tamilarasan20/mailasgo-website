@@ -1,4 +1,5 @@
 import ButtonThemeToggle from "@/components/ButtonThemeToggle";
+import { ButtonCookieChoice } from "@/components/CookieChoice";
 import FormNews from "@/components/FormNews";
 import Link from "@/components/LinkSite";
 import LogoWordmark from "@/components/LogoWordmark";
@@ -76,7 +77,10 @@ export default function Footer() {
 					<address className="text-sm text-pretty text-muted-foreground not-italic">
 						{COMPANY.name}, {COMPANY.address}
 					</address>
-					<ButtonThemeToggle />
+					<div className="flex shrink-0 items-center gap-1">
+						<ButtonCookieChoice />
+						<ButtonThemeToggle />
+					</div>
 				</div>
 			</div>
 		</footer>
