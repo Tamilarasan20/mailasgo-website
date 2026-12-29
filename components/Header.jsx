@@ -24,7 +24,9 @@ export default function Header() {
 						))}
 					</span>
 					<Button asChild size="sm" className="ml-1.5">
-						<Link href="/signin">Get started</Link>
+						<Link href="/signin" data-ml-goal="signup_click" data-ml-goal-place="header">
+							Get started
+						</Link>
 					</Button>
 					<MenuMobile links={LINKS} />
 				</nav>

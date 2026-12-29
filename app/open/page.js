@@ -266,7 +266,7 @@ function FinalCall({ data }) {
 				</p>
 				<div className="mt-8 flex flex-wrap justify-center gap-3">
 					<Button asChild size="lg">
-						<Link href="/signin" data-goal="open-final-start">
+						<Link href="/signin" data-ml-goal="signup_click" data-ml-goal-place="deliverability_end">
 							Get started
 							<ArrowRight data-icon="inline-end" />
 						</Link>
