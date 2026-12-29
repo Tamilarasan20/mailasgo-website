@@ -1,18 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { getChoiceCookie, getRemovedCookies, readAnalyticsState } from "../lib/cookie-choice.js";
+import { getChoiceCookie, getRemovedCookies, isAnalyticsAllowed } from "../lib/cookie-choice.js";
 
-test("visitors from the EU and the UK are asked before any analytics, others aren't", () => {
-	for (const zone of ["Europe/London", "Europe/Paris", "Asia/Nicosia", "Atlantic/Canary", "Indian/Reunion", "UTC", undefined]) {
-		assert.equal(readAnalyticsState("theme=dark", zone), "ask", zone);
-	}
-	for (const zone of ["America/New_York", "Asia/Calcutta", "Australia/Sydney"]) assert.equal(readAnalyticsState("", zone), "on", zone);
-});
-
-test("an answer counts everywhere, and anything but yes is no", () => {
-	assert.equal(readAnalyticsState("a=1; ml_choice=yes", "Europe/Paris"), "on");
-	assert.equal(readAnalyticsState("ml_choice=no; a=1", "America/New_York"), "off");
-	assert.equal(readAnalyticsState("ml_choice=", "America/New_York"), "off");
+test("the analytics runs until a visitor says no", () => {
+	for (const cookies of ["", "theme=dark", "a=1; ml_choice=yes"]) assert.equal(isAnalyticsAllowed(cookies), true, cookies);
+	assert.equal(isAnalyticsAllowed("ml_choice=no; a=1"), false);
 });
 
 test("one answer covers the website and the app, and no removes the analytics' cookies", () => {

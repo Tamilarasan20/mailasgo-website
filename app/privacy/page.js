@@ -84,8 +84,8 @@ const SECTIONS = [
 					<strong>To keep it safe:</strong> stop spam, scams and abuse, and protect everyone&apos;s delivery. This is our legitimate interest.
 				</li>
 				<li>
-					<strong>To make it better:</strong> see which pages help people and which visits lead to a purchase. In the EU, the EEA and the UK, we
-						only do this if you say yes. Elsewhere, this is our legitimate interest.
+					<strong>To make it better:</strong> see which pages help people and which visits lead to a purchase. This is our legitimate interest,
+						and you can turn it off.
 				</li>
 				<li>
 					<strong>To follow the law:</strong> keep payment records and answer lawful requests.
@@ -174,9 +174,8 @@ const SECTIONS = [
 				you do in one visit, and ends after 30 minutes without activity. We have no ads. This website also remembers your light or dark theme in your browser.
 			</p>
 			<p>
-				<strong>Your choice:</strong> if your browser&apos;s time zone is in Europe, we ask before we set them, and everything works the same if you say no.
-				Anyone can change their answer with the Cookies button at the bottom of this website. It covers the app too, and one more cookie remembers it for 180
-				days.
+				<strong>Your choice:</strong> to turn our analytics off, use the Cookies button at the bottom of this website and choose No. Everything else works the
+				same. It covers the app too, and one more cookie remembers it for 180 days.
 			</p>
 			<p>
 				The app also uses the cookies it needs: to keep you signed in, and to remember choices like the sign-in method you used last and the newsletter you have
