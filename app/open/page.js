@@ -39,7 +39,7 @@ function Numbers({ data }) {
 		: [
 				[formatPercent(pause.bounceRate), "Bounce limit", "A send that reaches it in hard bounces pauses on its own"],
 				[formatPercent(pause.complaintRate), "Spam complaint limit", "Under the 0.1% Gmail asks senders to stay below"],
-				[formatNumber(firstSend.emails), "New contacts tested first", "The rest wait until their results are in"],
+				[formatNumber(firstSend.emails), "First step of a first send", "The rest of your list follows once its results are in. Contacts are unlimited"],
 			];
 	return (
 		<section className="relative px-4 pt-16 pb-20 sm:px-6 sm:pt-24 lg:px-8">
