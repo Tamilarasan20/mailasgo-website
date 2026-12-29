@@ -150,7 +150,7 @@ export default function SliderCredits({ packs, initialIndex = 0, freeMonths }) {
 				</div>
 				<div className="mt-auto pt-8">
 					<Button asChild size="lg" className="h-11 w-full text-[15px]">
-						<a href={shown.href} rel="nofollow">
+						<a href={shown.href} rel="nofollow" data-ml-goal="pricing_cta" data-ml-goal-plan={pack.key}>
 							{getButtonLabel(pack, shown)}
 							<ArrowRight data-icon="inline-end" />
 						</a>

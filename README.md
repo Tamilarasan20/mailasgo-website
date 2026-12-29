@@ -19,8 +19,9 @@ npm run dev
 | `SITE_URL` | This site's address | The Vercel project's production domain |
 | `NEXT_PUBLIC_NEWS_FORM_ID` | The ID of MailAsGo News's signup form in the app. Turn the form on there, with no list of allowed sites | No signup form in the footer |
 | `NEXT_PUBLIC_NEWS_FREQUENCY` | How often MailAsGo News goes out, as the form says it, like `once a month` | No signup form in the footer |
+| `MINILYTICS_API_KEY` | Minilytics' API key (Settings & install, Bot analytics), for reporting crawlers (`proxy.js`) | Crawlers aren't reported |
 
-There are no secrets here, and none should be added.
+`MINILYTICS_API_KEY` is the only secret here: set it on Vercel, never in the code and never with a `NEXT_PUBLIC_` name.
 
 ## Where the prices come from
 

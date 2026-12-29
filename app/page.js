@@ -55,7 +55,7 @@ function Hero({ data }) {
 				</p>
 				<div className="mt-8 flex flex-wrap justify-center gap-3">
 					<Button asChild size="lg">
-						<Link href="/signin" data-goal="landing-hero-start">
+						<Link href="/signin" data-ml-goal="signup_click" data-ml-goal-place="hero">
 							Get started
 							<ArrowRight data-icon="inline-end" />
 						</Link>
@@ -276,7 +276,7 @@ function FinalCall({ data }) {
 					Import a CSV from any platform. From {data.fromPrice} for {data.fromEmails} emails, and your subscribers are free.
 				</p>
 				<Button asChild size="lg" className="mt-8">
-					<Link href="/signin" data-goal="landing-final-start">
+					<Link href="/signin" data-ml-goal="signup_click" data-ml-goal-place="home_end">
 						Get started
 						<ArrowRight data-icon="inline-end" />
 					</Link>

@@ -48,6 +48,10 @@ const SECTIONS = [
 			<li>
 				<strong>What you write to us</strong> when you ask for help.
 			</li>
+			<li>
+				<strong>How you use this website and the app:</strong> the pages you open, the main buttons you click, where you came from, your rough location, and
+				your browser and device. Once you sign in, we link this to your name and email address, and to what you buy.
+			</li>
 		</ul>,
 	],
 	[
@@ -78,6 +82,9 @@ const SECTIONS = [
 				</li>
 				<li>
 					<strong>To keep it safe:</strong> stop spam, scams and abuse, and protect everyone&apos;s delivery. This is our legitimate interest.
+				</li>
+				<li>
+					<strong>To make it better:</strong> see which pages help people and which visits lead to a purchase. This is our legitimate interest.
 				</li>
 				<li>
 					<strong>To follow the law:</strong> keep payment records and answer lawful requests.
@@ -161,11 +168,15 @@ const SECTIONS = [
 		"cookies",
 		"Cookies",
 		<>
-			<p>This website sets no cookies and has no analytics or ads. It remembers your light or dark theme in your browser.</p>
 			<p>
-				The app uses only the cookies it needs: to keep you signed in, and to remember choices like the sign-in method you used last and the newsletter you
-				have open.
+				This website and the app set two cookies for our own analytics. One recognizes your browser for up to a year after your last visit. The other groups what
+				you do in one visit, and ends after 30 minutes without activity. We have no ads. This website also remembers your light or dark theme in your browser.
 			</p>
+			<p>
+				The app also uses the cookies it needs: to keep you signed in, and to remember choices like the sign-in method you used last and the newsletter you have
+				open.
+			</p>
+			<p>Our analytics don&apos;t run on newsletters&apos; own websites, on their signup forms or in their emails.</p>
 		</>,
 	],
 	[
