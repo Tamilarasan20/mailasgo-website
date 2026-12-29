@@ -1,6 +1,7 @@
 import Link from "@/components/LinkSite";
 import { ArrowRight, FileUp, Mail, Users } from "lucide-react";
 import HeroHeadline from "@/components/HeroHeadline";
+import JsonLd from "@/components/JsonLd";
 import LandingAgents from "@/components/LandingAgents";
 import LandingFeatures from "@/components/LandingFeatures";
 import LandingPreview from "@/components/LandingPreview";
@@ -9,13 +10,14 @@ import StatsDelivery from "@/components/StatsDelivery";
 import SliderCredits from "@/components/SliderCredits";
 import { Button } from "@/components/ui/button";
 import { getComparisons } from "@/lib/comparisons";
+import { getFaqSchema, getSiteSchema, NOT_MAILGO } from "@/lib/identity";
 import { getSiteData } from "@/lib/site-data";
 
 export async function generateMetadata() {
 	const data = await getSiteData();
 	return {
 		title: { absolute: "MailAsGo · Pay-as-you-go newsletters with unlimited subscribers" },
-		description: `Send newsletters and pay only for the emails you send. Credits never expire and every subscriber is free. From ${data.fromPrice} for ${data.fromEmails} emails.`,
+		description: `Pay-as-you-go email for newsletters. Credits never expire and contacts are unlimited. From ${data.fromPrice} for ${data.fromEmails} emails.`,
 		alternates: { canonical: "/" },
 	};
 }
@@ -24,6 +26,8 @@ export default async function HomePage() {
 	const data = await getSiteData();
 	return (
 		<main className="overflow-x-clip">
+			<JsonLd data={getSiteSchema(data)} />
+			<JsonLd data={getFaqSchema(getQuestions(data))} />
 			<Hero data={data} />
 			<StatsDelivery data={data} />
 			<Agents />
@@ -200,7 +204,7 @@ const getQuestions = (data) => [
 	],
 	["Do my credits expire?", "No. Credits you buy stay on your account until you use them, whether that takes a week or two years."],
 	["What counts as one email?", "One email delivered to one subscriber uses one credit. A campaign to 5,000 subscribers uses 5,000 credits. Test emails to yourself count too."],
-	["Is there a limit on subscribers?", "No. You can have as many subscribers as you like on any pack or plan. You only pay when you email them."],
+	["Is there a limit on contacts?", "No. Contacts are unlimited. You can have as many subscribers as you like on any pack or plan. You only pay when you email them."],
 	[
 		"How does it work with my AI agent?",
 		"MailAsGo has an MCP server and a full API. ChatGPT and Claude connect with your MailAsGo sign-in; coding agents like Cursor and Codex use an API key. Your agent can write, schedule and send campaigns, manage contacts and read the stats.",
@@ -216,6 +220,7 @@ const getQuestions = (data) => [
 			.join(" or ")} a month. Unused plan emails reset each month, so packs suit most newsletters better.`,
 	],
 	["Is there a free trial?", `There's no trial, and no subscription to cancel either. The smallest pack is ${data.fromPrice} for ${data.fromEmails} emails, and its credits never expire.`],
+	["Is MailAsGo the same as Mailgo?", `No. ${NOT_MAILGO}`],
 	["Who is behind MailAsGo?", "MailAsGo is run by TK. Write to hello@mailasgo.com with any question and you'll get a reply from a person."],
 ];
 

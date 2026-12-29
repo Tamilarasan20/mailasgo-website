@@ -4,7 +4,7 @@ import { formatCompact, formatDeliveryRate, formatNumber, formatPercent, formatS
 // The landing page's strip: MailAsGo's own numbers once there are enough to publish, and until then the limits every send
 // is held to.
 export default function StatsDelivery({ data }) {
-	const { stats, limits, firstSend } = data;
+	const { stats, limits } = data;
 	const items = stats
 		? [
 				[formatDeliveryRate(stats.deliveryRate), "Delivery rate"],
@@ -14,7 +14,7 @@ export default function StatsDelivery({ data }) {
 		: [
 				[formatPercent(limits.pause.bounceRate), "Bounces that pause a send"],
 				[formatPercent(limits.pause.complaintRate), "Spam complaints that pause it"],
-				[formatNumber(firstSend.emails), "New contacts tested first"],
+				["No cap", "On your contacts"],
 			];
 
 	return (

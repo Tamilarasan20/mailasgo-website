@@ -14,6 +14,7 @@ const COLUMNS = [
 			{ href: "/#features", label: "Features" },
 			{ href: "/#pricing", label: "Pricing" },
 			{ href: "/#agents", label: "AI agents" },
+			{ href: "/compare", label: "Compare" },
 			{ href: "/open", label: "Deliverability" },
 			{ href: "/#faq", label: "Questions" },
 		],
