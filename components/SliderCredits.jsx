@@ -158,7 +158,7 @@ export default function SliderCredits({ packs, initialIndex = 0, freeMonths }) {
 	);
 }
 
-function Switch({ name, legend, options, value: checked, onChange, notes = {} }) {
+export function Switch({ name, legend, options, value: checked, onChange, notes = {} }) {
 	return (
 		<fieldset className="inline-flex items-center gap-1 rounded-xl bg-muted/70 p-1">
 			<legend className="sr-only">{legend}</legend>
@@ -188,7 +188,7 @@ function getPriceNote(pack, shown, isYearly) {
 	return "Billed monthly, cancel any time";
 }
 
-const KINDS = [
+export const KINDS = [
 	{ value: "monthly", label: "Monthly" },
 	{ value: "once", label: "Pay once" },
 ];

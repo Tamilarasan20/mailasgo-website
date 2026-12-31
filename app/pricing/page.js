@@ -1,12 +1,12 @@
 import { CalendarX, Coins, Infinity as InfinityIcon, RefreshCw, Send } from "lucide-react";
 import CallToAction from "@/components/CallToAction";
+import ComparePlans, { PlanFacts } from "@/components/ComparePlans";
 import Faq from "@/components/Faq";
 import { LinkMore, QuietCards } from "@/components/Feature";
 import SectionTitle from "@/components/SectionTitle";
 import Sketch from "@/components/Sketch";
 import SliderCredits from "@/components/SliderCredits";
 import { getComparisons, getOwnMonthlyDollars } from "@/lib/comparisons";
-import { splitOffers } from "@/lib/offers";
 import { getQuestions } from "@/lib/questions";
 import { getSiteData } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
@@ -41,6 +41,7 @@ export default async function PricingPage() {
 				</header>
 				<SliderCredits packs={data.packs} freeMonths={data.freeMonths} initialIndex={1} />
 				<p className="mt-4 text-center text-sm text-muted-foreground">Tax may be added when you pay.</p>
+				<PlanFacts />
 			</section>
 
 			<section className="wrap py-16 sm:py-24">
@@ -62,50 +63,11 @@ export default async function PricingPage() {
 				/>
 			</section>
 
-			<AllPacks packs={data.packs} />
+			<ComparePlans packs={data.packs} />
 			<NextToOthers centsPer1000={data.dearestRateCents} />
 			<Faq questions={[questions.monthly, questions.oneEmail, questions.limit, questions.runOut, questions.expire, questions.trial, questions.perEmail]} />
 			<CallToAction data={data} place="pricing_end" />
 		</main>
-	);
-}
-
-function AllPacks({ packs }) {
-	const { monthly, once, monthlyLeads } = splitOffers(packs);
-	const paidOnce = ["Paid once", once];
-	const groups = monthlyLeads ? [["Every month", monthly], paidOnce] : [paidOnce, ["Every month, for large lists", monthly]];
-	return (
-		<section className="wrap py-16 sm:py-24">
-			<h2 className="display-2">Every price</h2>
-			<div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-16">
-				{groups.map(([title, items]) => (
-					<table key={title} className="h-fit w-full text-left tabular-nums">
-						<caption className="pb-3 text-left text-[15px] text-muted-foreground">{title}</caption>
-						<thead className="sr-only">
-							<tr>
-								<th scope="col">Emails</th>
-								<th scope="col">Per 1,000 emails</th>
-								<th scope="col">Price</th>
-							</tr>
-						</thead>
-						<tbody className="divide-y divide-border border-y border-border">
-							{items.map((pack) => (
-								<tr key={pack.key}>
-									<th scope="row" className="py-4 text-lg font-medium">
-										{pack.emails}
-									</th>
-									<td className="py-4 text-[15px] text-muted-foreground">{(pack.periods?.month ?? pack).perThousand} per 1,000</td>
-									<td className="py-4 text-right text-lg font-medium whitespace-nowrap">
-										{pack.price}
-										{pack.monthly && <span className="text-[15px] font-normal text-muted-foreground"> a month</span>}
-									</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
-				))}
-			</div>
-		</section>
 	);
 }
 
