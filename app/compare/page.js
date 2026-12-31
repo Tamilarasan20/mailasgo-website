@@ -16,9 +16,9 @@ const CHECKED_ON = "December 29, 2026";
 const NAMES = ["MailAsGo", "MailCheap", "Unitpost", "Mailgo"];
 const getRows = (data) => [
 	["Made for", "Newsletters", "Newsletters", "Product and marketing email, and SMS", "Cold sales email"],
-	["How you pay", "Credits, paid once. Monthly plans for large lists", "Subscription", "Subscription", "Subscription"],
-	["Starts at", `${data.fromPrice} once for ${data.fromEmails} emails`, "$19 a month for 20,000 emails", "$10 a month for about 20,000 emails", "$15.20 a month for 5,000 emails"],
-	["Unused emails", "Credits never expire", "Count restarts each month", "Don't roll over", "Not stated"],
+	["How you pay", data.monthlyFrom ? "Monthly plan, or credits paid once" : "Credits, paid once. Monthly plans for large lists", "Subscription", "Subscription", "Subscription"],
+	["Starts at", data.monthlyFrom ? `${data.monthlyFrom.price} a month for ${data.monthlyFrom.emails} emails` : `${data.fromPrice} once for ${data.fromEmails} emails`, "$19 a month for 20,000 emails", "$10 a month for about 20,000 emails", "$15.20 a month for 5,000 emails"],
+	["Unused emails", data.monthlyFrom ? "Plan emails reset each month. Credits never expire" : "Credits never expire", "Count restarts each month", "Don't roll over", "Not stated"],
 	["Contacts", "Unlimited, no cap", "10,000 on the $19 plan", "Unlimited on paid plans", "1,000 a month on the $15.20 plan"],
 	["Free plan", "No", "No", "5,000 emails a month", "200 emails a month"],
 	["AI agents (MCP)", "Yes", "Yes", "Yes", "Yes"],
@@ -26,8 +26,8 @@ const getRows = (data) => [
 ];
 
 const CHOICES = [
-	["MailAsGo", "You send a newsletter, your schedule varies, and you'd rather not pay in months you don't send."],
-	["MailCheap", "You send about the same amount every month and prefer a subscription, or want to run the open-source version on your own server."],
+	["MailAsGo", "You send a newsletter, your list is growing, and you want the choice to pay monthly or once."],
+	["MailCheap", "You want the original open-source project, or to run it on your own server."],
 	["Unitpost", "You're building an app and need password resets, receipts or SMS next to your marketing email."],
 	["Mailgo", "You do cold sales outreach. MailAsGo only allows email to people who agreed to get it."],
 ];
@@ -36,7 +36,7 @@ const QUESTIONS = [
 	["Is MailAsGo the same as Mailgo?", `No. ${NOT_MAILGO}`],
 	[
 		"Is MailAsGo the same as MailCheap?",
-		"No. MailAsGo is built on the open-source MailCheap project and run separately. The main difference is how you pay: MailCheap is a subscription with a monthly email limit, and MailAsGo sells credits that never expire.",
+		"No. MailAsGo is built on the open-source MailCheap project and run separately. The main differences are contacts and how you pay: MailCheap's plans have a contact limit and MailAsGo's have none, and MailAsGo also sells credits you pay for once, which never expire.",
 	],
 ];
 

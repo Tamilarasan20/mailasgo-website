@@ -39,7 +39,7 @@ export default async function AboutPage() {
 				<h2 className="display-2 mb-10 sm:mb-14">Three ideas</h2>
 				<QuietCards
 					items={[
-						[<Sketch key="a" icon={Coins} />, "Pay as you go", "Buy credits, send, top up. Nothing expires and nothing renews on its own."],
+						[<Sketch key="a" icon={Coins} />, "Pay for email", "A monthly plan, or credits you buy once. Never a fee for each subscriber."],
 						[<Sketch key="b" icon={Users} kind="list" />, "Every subscriber is free", "Grow as big as you like, and keep the readers who only open now and then."],
 						[<Sketch key="c" icon={Code} />, "Built on open source", "MailAsGo runs on the open-source MailCheap project."],
 					]}

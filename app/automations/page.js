@@ -23,8 +23,8 @@ const TEMPLATES = [
 ];
 
 const QUESTIONS = [
-	["Do automations cost extra?", "No. They come with every pack. Each email an automation sends uses one credit, like any other."],
-	["What happens when I run out of credits?", "Automation emails wait. They go on once you buy more credits."],
+	["Do automations cost extra?", "No. They're always included. Each email an automation sends counts like any other."],
+	["What happens when I run out of emails?", "Automation emails wait. They go on once your plan renews or you buy credits."],
 	["How many can I run?", "Up to 5 can be on at the same time for each newsletter. You can keep more as drafts."],
 	["Can one person get too many emails?", "A person gets at most 2 automation emails a day, whatever they're in."],
 	["Can my own app start one?", "Yes. Send an event to the API, like order.completed, and the automations that wait for it start."],

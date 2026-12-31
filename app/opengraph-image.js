@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "MailAsGo, pay-as-you-go newsletters";
+export const alt = "MailAsGo, newsletters with unlimited subscribers";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -32,8 +32,8 @@ export default async function Image() {
 				<span style={{ fontSize: 36, fontWeight: 600, letterSpacing: -1 }}>MailAsGo</span>
 			</div>
 			<div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-				<span style={{ fontSize: 84, fontWeight: 600, lineHeight: 1.05, letterSpacing: -3.4 }}>Pay-as-you-go newsletters</span>
-				<span style={{ fontSize: 34, color: "rgba(255,255,255,0.85)" }}>No subscription. Credits never expire. Unlimited subscribers.</span>
+				<span style={{ fontSize: 84, fontWeight: 600, lineHeight: 1.05, letterSpacing: -3.4 }}>Newsletters with unlimited subscribers</span>
+				<span style={{ fontSize: 34, color: "rgba(255,255,255,0.85)" }}>Pay for the emails you send. Every feature included.</span>
 			</div>
 		</div>,
 		{

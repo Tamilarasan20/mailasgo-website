@@ -1,4 +1,4 @@
-import { Coins, Infinity as InfinityIcon, Send } from "lucide-react";
+import { CalendarX, Coins, Infinity as InfinityIcon, RefreshCw, Send } from "lucide-react";
 import CallToAction from "@/components/CallToAction";
 import Faq from "@/components/Faq";
 import { LinkMore, QuietCards } from "@/components/Feature";
@@ -6,12 +6,20 @@ import SectionTitle from "@/components/SectionTitle";
 import Sketch from "@/components/Sketch";
 import SliderCredits from "@/components/SliderCredits";
 import { getComparisons, getOwnMonthlyDollars } from "@/lib/comparisons";
+import { splitOffers } from "@/lib/offers";
 import { getQuestions } from "@/lib/questions";
 import { getSiteData } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
 export async function generateMetadata() {
 	const data = await getSiteData();
+	if (data.monthlyFrom) {
+		return {
+			title: { absolute: `MailAsGo pricing · Newsletters from ${data.monthlyFrom.price} a month` },
+			description: `${data.monthlyFrom.emails} emails a month for ${data.monthlyFrom.price}, or credits from ${data.fromPrice} paid once. No limit on contacts, and every feature with every plan.`,
+			alternates: { canonical: "/pricing" },
+		};
+	}
 	return {
 		title: { absolute: "MailAsGo pricing · Email credits that never expire" },
 		description: `Email credits from ${data.fromPrice} for ${data.fromEmails} emails, paid once. No subscription, no limit on contacts, and every feature with every pack.`,
@@ -29,39 +37,46 @@ export default async function PricingPage() {
 					<h1 className="display-1 text-balance">
 						Pay for emails. <span className="text-muted-foreground">Never for people.</span>
 					</h1>
-					<p className="mt-6 text-lg text-balance text-muted-foreground sm:text-xl">Every pack comes with every feature and unlimited contacts.</p>
+					<p className="mt-6 text-lg text-balance text-muted-foreground sm:text-xl">Every feature and unlimited contacts, always.</p>
 				</header>
 				<SliderCredits packs={data.packs} freeMonths={data.freeMonths} initialIndex={1} />
 				<p className="mt-4 text-center text-sm text-muted-foreground">Tax may be added when you pay.</p>
 			</section>
 
 			<section className="wrap py-16 sm:py-24">
-				<SectionTitle title="How credits work" />
+				<SectionTitle title={data.monthlyFrom ? "How it works" : "How credits work"} />
 				<QuietCards
-					items={[
-						[<Sketch key="buy" icon={Coins} />, "Buy a pack", "Pay once. Nothing renews on its own."],
-						[<Sketch key="send" icon={Send} kind="steps" />, "Send", "One email to one contact uses one credit."],
-						[<Sketch key="keep" icon={InfinityIcon} />, "Keep the rest", "Credits wait for you, for as long as it takes."],
-					]}
+					items={
+						data.monthlyFrom
+							? [
+									[<Sketch key="plan" icon={RefreshCw} />, "Pick a plan", "Your emails refill every month."],
+									[<Sketch key="credits" icon={Coins} />, "Need more?", "Add credits. Paid once, they never expire."],
+									[<Sketch key="cancel" icon={CalendarX} />, "Cancel any time", "The credits you bought stay yours."],
+								]
+							: [
+									[<Sketch key="buy" icon={Coins} />, "Buy a pack", "Pay once. Nothing renews on its own."],
+									[<Sketch key="send" icon={Send} kind="steps" />, "Send", "One email to one contact uses one credit."],
+									[<Sketch key="keep" icon={InfinityIcon} />, "Keep the rest", "Credits wait for you, for as long as it takes."],
+								]
+					}
 				/>
 			</section>
 
 			<AllPacks packs={data.packs} />
 			<NextToOthers centsPer1000={data.dearestRateCents} />
-			<Faq questions={[questions.expire, questions.oneEmail, questions.limit, questions.runOut, questions.trial, questions.monthly, questions.perEmail]} />
+			<Faq questions={[questions.monthly, questions.oneEmail, questions.limit, questions.runOut, questions.expire, questions.trial, questions.perEmail]} />
 			<CallToAction data={data} place="pricing_end" />
 		</main>
 	);
 }
 
 function AllPacks({ packs }) {
-	const groups = [
-		["Paid once", packs.filter((pack) => !pack.monthly)],
-		["Every month, for large lists", packs.filter((pack) => pack.monthly)],
-	];
+	const { monthly, once, monthlyLeads } = splitOffers(packs);
+	const paidOnce = ["Paid once", once];
+	const groups = monthlyLeads ? [["Every month", monthly], paidOnce] : [paidOnce, ["Every month, for large lists", monthly]];
 	return (
 		<section className="wrap py-16 sm:py-24">
-			<h2 className="display-2">Every pack</h2>
+			<h2 className="display-2">Every price</h2>
 			<div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-16">
 				{groups.map(([title, items]) => (
 					<table key={title} className="h-fit w-full text-left tabular-nums">

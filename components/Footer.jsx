@@ -51,7 +51,7 @@ export default function Footer() {
 				<div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.6fr)]">
 					<div className="flex flex-col items-start gap-4">
 						<LogoWordmark href="/" className="-ml-1 rounded-lg px-1 py-1" />
-						<p className="max-w-60 text-sm text-pretty text-muted-foreground">Pay-as-you-go newsletters. Credits never expire, and every subscriber is free.</p>
+						<p className="max-w-60 text-sm text-pretty text-muted-foreground">Newsletters priced by the emails you send. Every subscriber is free.</p>
 					</div>
 					<nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
 						{COLUMNS.map(({ title, links }) => (
