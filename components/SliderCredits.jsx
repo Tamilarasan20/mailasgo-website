@@ -9,20 +9,21 @@ import { cn } from "@/lib/utils";
 // The credit packs and monthly plans as SliderPricing shows plans: bars by price, a slider across them, and the picked
 // stop's price and button beside them. packs: display-ready values from the billing page, smallest first; a stop with
 // `monthly` is a monthly plan, `isCurrent` the one running, with its price for each billing period in `periods` (year
-// is null until its Dodo product exists). The Monthly/Yearly switch shows on a plan that can be billed yearly. Once
-// monthly leads (splitOffers), the plans and the packs each get a tab, monthly first. The links aren't <Link>s: a
+// is null until its Dodo product exists). The Monthly/Yearly switch shows on a plan that can be billed yearly. The plans
+// and the packs each get a tab, and it opens on the plans once monthly leads (splitOffers). The links aren't <Link>s: a
 // prefetch would start a checkout.
 export default function SliderCredits({ packs, initialIndex = 0, freeMonths }) {
 	const id = useId();
 	const { monthly, once, monthlyLeads } = splitOffers(packs);
-	const [kind, setKind] = useState("monthly");
+	const [kind, setKind] = useState(monthlyLeads ? "monthly" : "once");
 	const [picked, setPicked] = useState({});
 	const [period, setPeriod] = useState("month");
 	const view = (stop) => (stop.periods ? (stop.periods[period] ?? stop.periods.month) : stop);
-	const tab = monthlyLeads ? kind : "all";
+	const hasTabs = monthly.length > 0 && once.length > 0;
+	const tab = hasTabs ? kind : "all";
 	const stops = { monthly, once, all: packs }[tab];
 	const current = stops.findIndex((stop) => stop.isCurrent);
-	const first = current >= 0 ? current : monthlyLeads ? 0 : initialIndex;
+	const first = current >= 0 ? current : monthlyLeads || tab === "monthly" ? 0 : initialIndex;
 	const index = Math.min(picked[tab] ?? first, stops.length - 1);
 	const setIndex = (next) => setPicked((before) => ({ ...before, [tab]: next }));
 	const pack = stops[index];
@@ -39,7 +40,7 @@ export default function SliderCredits({ packs, initialIndex = 0, freeMonths }) {
 					<label htmlFor={`${id}-emails`} className="text-sm font-medium">
 						{pack.monthly ? "Emails a month" : "Emails"}
 					</label>
-					{monthlyLeads && <Switch name={`${id}-kind`} legend="How to pay" options={KINDS} value={kind} onChange={setKind} />}
+					{hasTabs && <Switch name={`${id}-kind`} legend="How to pay" options={KINDS} value={kind} onChange={setKind} />}
 					{pack.periods?.year && (
 						<Switch
 							name={`${id}-period`}
