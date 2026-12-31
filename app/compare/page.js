@@ -1,6 +1,7 @@
 import CallToAction from "@/components/CallToAction";
 import Faq from "@/components/Faq";
 import { DEFINITION, NOT_MAILGO } from "@/lib/identity";
+import { getFreePlan } from "@/lib/limits";
 import { getSiteData } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
@@ -16,11 +17,11 @@ const CHECKED_ON = "December 29, 2026";
 const NAMES = ["MailAsGo", "MailCheap", "Unitpost", "Mailgo"];
 const getRows = (data) => [
 	["Made for", "Newsletters", "Newsletters", "Product and marketing email, and SMS", "Cold sales email"],
-	["How you pay", data.monthlyFrom ? "Monthly plan, or credits paid once" : "Credits, paid once. Monthly plans for large lists", "Subscription", "Subscription", "Subscription"],
+	["How you pay", data.monthlyFrom ? "Monthly plan, or credits paid once" : "Credits, paid once", "Subscription", "Subscription", "Subscription"],
 	["Starts at", data.monthlyFrom ? `${data.monthlyFrom.price} a month for ${data.monthlyFrom.emails} emails` : `${data.fromPrice} once for ${data.fromEmails} emails`, "$19 a month for 20,000 emails", "$10 a month for about 20,000 emails", "$15.20 a month for 5,000 emails"],
 	["Unused emails", data.monthlyFrom ? "Plan emails reset each month. Credits never expire" : "Credits never expire", "Count restarts each month", "Don't roll over", "Not stated"],
-	["Contacts", "Unlimited, no cap", "10,000 on the $19 plan", "Unlimited on paid plans", "1,000 a month on the $15.20 plan"],
-	["Free plan", "No", "No", "5,000 emails a month", "200 emails a month"],
+	["Contacts", data.plans ? "Unlimited with any pack or paid plan" : "Unlimited, no cap", "10,000 on the $19 plan", "Unlimited on paid plans", "1,000 a month on the $15.20 plan"],
+	["Free plan", data.plans ? `${getFreePlan(data.plans).emails} emails a month` : "No", "No", "5,000 emails a month", "200 emails a month"],
 	["AI agents (MCP)", "Yes", "Yes", "Yes", "Yes"],
 	["Newsletter website", "Yes", "Yes", "Not stated", "Not stated"],
 ];
@@ -36,7 +37,7 @@ const QUESTIONS = [
 	["Is MailAsGo the same as Mailgo?", `No. ${NOT_MAILGO}`],
 	[
 		"Is MailAsGo the same as MailCheap?",
-		"No. MailAsGo is built on the open-source MailCheap project and run separately. The main differences are contacts and how you pay: MailCheap's plans have a contact limit and MailAsGo's have none, and MailAsGo also sells credits you pay for once, which never expire.",
+		"No. MailAsGo is built on the open-source MailCheap project and run separately. The main differences are contacts and how you pay: MailCheap's plans have a contact limit and MailAsGo's packs and paid plans have none, and MailAsGo also sells credits you pay for once, which never expire.",
 	],
 ];
 

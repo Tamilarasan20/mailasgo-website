@@ -13,7 +13,7 @@
       "barLabel": "$15",
       "perThousand": "$0.75",
       "href": "/billing/credits?pack=15",
-      "bar": 0.14285714285714285
+      "bar": 0.2
     },
     {
       "key": "35",
@@ -23,7 +23,7 @@
       "barLabel": "$35",
       "perThousand": "$0.47",
       "href": "/billing/credits?pack=35",
-      "bar": 0.2857142857142857
+      "bar": 0.4
     },
     {
       "key": "69",
@@ -33,7 +33,7 @@
       "barLabel": "$69",
       "perThousand": "$0.35",
       "href": "/billing/credits?pack=69",
-      "bar": 0.42857142857142855
+      "bar": 0.6
     },
     {
       "key": "129",
@@ -43,7 +43,7 @@
       "barLabel": "$129",
       "perThousand": "$0.26",
       "href": "/billing/credits?pack=129",
-      "bar": 0.5714285714285714
+      "bar": 0.8
     },
     {
       "key": "229",
@@ -53,51 +53,46 @@
       "barLabel": "$229",
       "perThousand": "$0.23",
       "href": "/billing/credits?pack=229",
-      "bar": 0.7142857142857143
-    },
-    {
-      "key": "2m",
-      "monthly": true,
-      "isCurrent": false,
-      "emails": "2,000,000",
-      "emailsShort": "2M",
-      "price": "$349",
-      "barLabel": "$349",
-      "perThousand": "$0.17",
-      "href": "/billing/plan?plan=2m&interval=month",
-      "periods": {
-        "month": {
-          "price": "$349",
-          "monthly": "$349",
-          "perThousand": "$0.17",
-          "href": "/billing/plan?plan=2m&interval=month"
-        },
-        "year": null
-      },
-      "bar": 0.8571428571428571
-    },
-    {
-      "key": "5m",
-      "monthly": true,
-      "isCurrent": false,
-      "emails": "5,000,000",
-      "emailsShort": "5M",
-      "price": "$799",
-      "barLabel": "$799",
-      "perThousand": "$0.16",
-      "href": "/billing/plan?plan=5m&interval=month",
-      "periods": {
-        "month": {
-          "price": "$799",
-          "monthly": "$799",
-          "perThousand": "$0.16",
-          "href": "/billing/plan?plan=5m&interval=month"
-        },
-        "year": null
-      },
       "bar": 1
     }
   ],
+  "plans": {
+    "tiers": [
+      {
+        "id": "free",
+        "name": "Free",
+        "contacts": 10000,
+        "automationRuns": 10000,
+        "domains": 5,
+        "seats": 1,
+        "webhooks": 10,
+        "apiKeys": 20
+      },
+      {
+        "id": "starter",
+        "name": "Starter",
+        "contacts": null,
+        "automationRuns": 10000,
+        "domains": 10,
+        "seats": 3,
+        "webhooks": 10,
+        "apiKeys": 20
+      },
+      {
+        "id": "growth",
+        "name": "Growth",
+        "contacts": null,
+        "automationRuns": 75000,
+        "domains": 100,
+        "seats": 10,
+        "webhooks": 25,
+        "apiKeys": 50
+      }
+    ],
+    "growthFromEmails": 500000,
+    "freeEmails": 5000,
+    "freeEmailsPerDay": 200
+  },
   "limits": {
     "pause": {
       "bounceRate": 0.02,

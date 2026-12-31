@@ -12,7 +12,8 @@ test("structured data offers only the one-time packs, with plain number prices",
 });
 
 test("llms.txt says which plans are monthly, and that MailAsGo isn't Mailgo", () => {
-	const text = getLlmsText(SNAPSHOT);
-	for (const pack of SNAPSHOT.packs) assert.equal(text.includes(`${pack.emails} emails a month: ${pack.price} a month`), Boolean(pack.monthly));
+	const packs = [...SNAPSHOT.packs, { ...SNAPSHOT.packs[0], key: "2m", emails: "2,000,000", price: "$349", monthly: true }];
+	const text = getLlmsText({ ...SNAPSHOT, packs });
+	for (const pack of packs) assert.equal(text.includes(`${pack.emails} emails a month: ${pack.price} a month`), Boolean(pack.monthly));
 	assert.match(text, /Mailgo \(mailgo\.ai\) is a cold email tool/);
 });

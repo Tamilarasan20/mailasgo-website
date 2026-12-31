@@ -37,11 +37,11 @@ export default async function PricingPage() {
 					<h1 className="display-1 text-balance">
 						Pay for emails. <span className="text-muted-foreground">Never for people.</span>
 					</h1>
-					<p className="mt-6 text-lg text-balance text-muted-foreground sm:text-xl">Every feature and unlimited contacts, always.</p>
+					<p className="mt-6 text-lg text-balance text-muted-foreground sm:text-xl">Every feature and unlimited contacts, whichever you pick.</p>
 				</header>
 				<SliderCredits packs={data.packs} freeMonths={data.freeMonths} initialIndex={1} />
 				<p className="mt-4 text-center text-sm text-muted-foreground">Tax may be added when you pay.</p>
-				<PlanFacts />
+				<PlanFacts plans={data.plans} />
 			</section>
 
 			<section className="wrap py-16 sm:py-24">
@@ -63,9 +63,9 @@ export default async function PricingPage() {
 				/>
 			</section>
 
-			<ComparePlans packs={data.packs} />
+			<ComparePlans packs={data.packs} plans={data.plans} />
 			<NextToOthers centsPer1000={data.dearestRateCents} />
-			<Faq questions={[questions.monthly, questions.oneEmail, questions.limit, questions.runOut, questions.expire, questions.trial, questions.perEmail]} />
+			<Faq questions={[questions.monthly, questions.oneEmail, questions.limit, questions.runOut, questions.expire, questions.trial, questions.perEmail].filter(Boolean)} />
 			<CallToAction data={data} place="pricing_end" />
 		</main>
 	);

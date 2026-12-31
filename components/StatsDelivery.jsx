@@ -10,13 +10,13 @@ export default function StatsDelivery({ data }) {
 				[formatDeliveryRate(stats.deliveryRate), "Delivery rate"],
 				[formatSmallPercent(stats.complaintRate), "Spam complaints"],
 				[formatCompact(stats.delivered), "Emails delivered", formatNumber(stats.delivered)],
-				["No cap", "On your contacts"],
+				["No cap", "On contacts, with any pack"],
 			]
 		: [
 				[formatPercent(limits.pause.bounceRate), "Bounces that pause a send"],
 				[formatPercent(limits.pause.complaintRate), "Spam complaints that pause it"],
 				[formatNumber(firstSend.emails), "First step to a new list"],
-				["No cap", "On your contacts"],
+				["No cap", "On contacts, with any pack"],
 			];
 
 	return (
