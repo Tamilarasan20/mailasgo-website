@@ -22,11 +22,16 @@ test("the snapshot is complete, and every checkout link goes to the app", () => 
 test("monthly plans lead once the app sells one as small as the smallest pack, not before", () => {
 	const today = readSiteData(SNAPSHOT, APP_URL);
 	assert.equal(today.monthlyFrom, null);
-	assert.match(getQuestions(today).monthly[1], /millions of emails a month/);
+	assert.equal(getQuestions(today).monthly, null);
 
-	const small = { ...SNAPSHOT.packs.find((pack) => pack.monthly), key: "20k", emails: "20,000", price: "$10" };
-	const { once, monthly } = splitOffers(SNAPSHOT.packs);
-	const later = readSiteData({ ...SNAPSHOT, packs: [...once, small, ...monthly] }, APP_URL);
+	const large = { ...SNAPSHOT.packs[0], key: "2m", emails: "2,000,000", price: "$349", monthly: true };
+	const small = { ...large, key: "20k", emails: "20,000", price: "$10" };
+	const { once } = splitOffers(SNAPSHOT.packs);
+	const onlyLarge = readSiteData({ ...SNAPSHOT, packs: [...once, large] }, APP_URL);
+	assert.equal(onlyLarge.monthlyFrom, null);
+	assert.match(getQuestions(onlyLarge).monthly[1], /millions of emails a month.*2,000,000 emails for \$349/);
+
+	const later = readSiteData({ ...SNAPSHOT, packs: [...once, small, large] }, APP_URL);
 	assert.equal(later.monthlyFrom.price, "$10");
 	assert.match(getQuestions(later).monthly[1], /from \$10 for 20,000 emails a month/);
 	assert.match(getQuestions(later).trial[1], /\$10 a month/);

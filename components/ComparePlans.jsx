@@ -4,21 +4,22 @@ import { useId, useState } from "react";
 import { Check, CreditCard, Globe, KeyRound, Mail, Users, UsersRound, Workflow } from "lucide-react";
 import { KINDS, Switch } from "@/components/SliderCredits";
 import { Button } from "@/components/ui/button";
-import { FACTS, LIMIT_GROUPS } from "@/lib/limits";
+import { LIMIT_GROUPS, getFacts, getFreePlan, getTier } from "@/lib/limits";
 import { splitOffers } from "@/lib/offers";
 import { cn } from "@/lib/utils";
 
 const ICONS = { contacts: Users, newsletters: Mail, automations: Workflow, team: UsersRound, domain: Globe, api: KeyRound };
 
-// What every plan includes, in six facts under the price box.
-export function PlanFacts() {
+// What every pack and paid plan includes, in six facts under the price box, and what the Free plan has.
+export function PlanFacts({ plans }) {
+	const free = getFreePlan(plans);
 	return (
 		<section aria-labelledby="included" className="mt-4 rounded-[1.75rem] bg-panel p-6 sm:p-9">
 			<h2 id="included" className="text-sm font-medium">
-				In every plan
+				With every pack and paid plan
 			</h2>
 			<ul className="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-				{FACTS.map(({ icon, text }) => {
+				{getFacts(plans).map(({ icon, text }) => {
 					const Icon = ICONS[icon];
 					return (
 						<li key={text} className="flex items-center gap-3">
@@ -28,14 +29,20 @@ export function PlanFacts() {
 					);
 				})}
 			</ul>
+			{free && (
+				<p className="mt-6 border-t border-border pt-5 text-[15px] text-pretty text-muted-foreground">
+					<span className="font-medium text-foreground">Start free:</span> {free.emails} emails a month, up to {free.emailsPerDay} a day. {free.contacts} contacts,{" "}
+					{free.domains} domains, {free.people}.
+				</p>
+			)}
 		</section>
 	);
 }
 
 // Every price and every limit in one table. Wide screens show each size in its own column; smaller ones show one size at a
-// time, picked above the table. What's the same for all of them is one cell across. The buy links aren't <Link>s: a
+// time, picked above the table. What's the same for all of them is one cell across. plans: the app's limits by plan. The buy links aren't <Link>s: a
 // prefetch would start a checkout.
-export default function ComparePlans({ packs }) {
+export default function ComparePlans({ packs, plans }) {
 	const id = useId();
 	const { monthly, once, monthlyLeads } = splitOffers(packs);
 	const [kind, setKind] = useState(monthlyLeads ? "monthly" : "once");
@@ -43,6 +50,8 @@ export default function ComparePlans({ packs }) {
 	const isMonthly = kind === "monthly";
 	const offers = isMonthly ? monthly : once;
 	const offer = offers[picked];
+	const tiers = offers.map((item) => getTier(plans, item));
+	const isSameForAll = tiers.every((tier) => tier === tiers[0]);
 	const hidden = (index) => index !== picked && "max-lg:hidden";
 	const pickKind = (next) => {
 		setKind(next);
@@ -68,7 +77,7 @@ export default function ComparePlans({ packs }) {
 		<section id="compare" className="wrap py-16 sm:py-24">
 			<header className="text-center">
 				<h2 className="display-2">Compare plans</h2>
-				<p className="mt-4 text-lg text-muted-foreground">Same features on all of them. Only the emails change.</p>
+				<p className="mt-4 text-lg text-muted-foreground">Same features on all of them. {isSameForAll ? "Only the emails change." : "Bigger plans have higher limits."}</p>
 				{monthly.length > 0 && once.length > 0 && (
 					<div className="mt-8">
 						<Switch name={`${id}-kind`} legend="Prices to compare" options={KINDS} value={kind} onChange={pickKind} />
@@ -125,7 +134,19 @@ export default function ComparePlans({ packs }) {
 				</Group>
 				{LIMIT_GROUPS.map(({ title, icon, rows }) => (
 					<Group key={title} title={title} icon={ICONS[icon]} columns={offers.length}>
-						<SharedRows rows={rows} columns={offers.length} />
+						{rows.map(([name, value]) => {
+							const values = typeof value === "function" ? tiers.map(value) : [value];
+							if (values.every((item) => item === values[0])) return <SharedRows key={name} rows={[[name, values[0]]]} columns={offers.length} />;
+							return (
+								<Row key={name} name={name}>
+									{values.map((item, index) => (
+										<td key={offers[index].key} className={cn("py-3.5 text-right lg:px-2 lg:text-center", hidden(index))}>
+											{item}
+										</td>
+									))}
+								</Row>
+							);
+						})}
 					</Group>
 				))}
 			</table>

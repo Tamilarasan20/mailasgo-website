@@ -59,7 +59,7 @@ export default async function HomePage() {
 			<StatsDelivery data={data} />
 			<Pricing data={data} />
 			<MoveFrom />
-			<Faq questions={Object.values(questions)} />
+			<Faq questions={Object.values(questions).filter(Boolean)} />
 			<CallToAction data={data} place="home_end" title="Bring your list. Pay for email, not people." />
 		</main>
 	);

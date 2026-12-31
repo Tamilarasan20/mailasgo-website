@@ -11,8 +11,8 @@ import { getSiteData } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
 export const metadata = {
-	title: { absolute: "Contacts · Unlimited subscribers, always free on MailAsGo" },
-	description: "Keep every subscriber for free. Group them with tags and segments, grow with signup forms, and let readers pick the topics they want.",
+	title: { absolute: "Contacts · Unlimited subscribers on MailAsGo" },
+	description: "Pay for emails, not for subscribers. Group them with tags and segments, grow with signup forms, and let readers pick the topics they want.",
 	alternates: { canonical: "/contacts" },
 };
 
@@ -28,7 +28,7 @@ export default async function ContactsPage() {
 	const { limit, bringList } = getQuestions(data);
 	return (
 		<main className="overflow-x-clip">
-			<FeatureHero title="Keep every reader. For free." text="Unlimited contacts, always. You pay when you email them." place="contacts_hero" second={["/migrate", "Bring your list"]}>
+			<FeatureHero title="Keep every reader. For free." text="Unlimited contacts with any pack or paid plan. You pay when you email them." place="contacts_hero" second={["/migrate", "Bring your list"]}>
 				<Sky tone="dawn" className="grid h-[28rem] place-items-center px-5 sm:h-[32rem]">
 					<Tile className="w-full max-w-md rounded-3xl p-5">
 						<div className="flex items-end justify-between border-b border-border pb-4">
