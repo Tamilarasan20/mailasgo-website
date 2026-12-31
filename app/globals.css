@@ -10,8 +10,9 @@
   --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
   --font-heading: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-display: var(--font-host-grotesk), "Geist", ui-sans-serif, system-ui, sans-serif;
   --color-site: var(--site);
+  --color-panel: var(--panel);
   --shadow-border: var(--surface-shadow);
   --shadow-border-hover: var(--surface-shadow-hover);
   --shadow-float: var(--surface-shadow), 0 8px 24px -6px rgb(0 0 0 / 0.14);
@@ -90,18 +91,47 @@
     0px 2px 4px 0px rgba(0, 0, 0, 0.04);
   --surface-shadow-hover: 0px 0px 0px 1px rgba(0, 0, 0, 0.08), 0px 1px 2px -1px rgba(0, 0, 0, 0.08),
     0px 2px 4px 0px rgba(0, 0, 0, 0.06);
-  --site: oklch(0.985 0 0);
+  --site: #ffffff;
+  --panel: #f5f5f6;
+  --muted-foreground: oklch(0.5 0 0);
+  --tile-from: #ffffff;
+  --tile-to: #fafafa;
+  --tile-line: rgb(0 0 0 / 0.07);
+  --tile-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 18px 36px -18px rgb(12 28 74 / 0.35);
+  --solid-from: #3a3a3c;
+  --solid-to: #0a0a0a;
+  --solid-text: #ffffff;
+  --solid-line: rgb(255 255 255 / 0.22);
+  --soft-from: #ffffff;
+  --soft-to: #f1f1f3;
+  --soft-line: rgb(0 0 0 / 0.1);
+  --cloud: rgb(255 255 255 / 0.95);
+  --beam: rgb(255 255 255 / 0.4);
 }
 
 .dark {
   --surface-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
   --surface-shadow-hover: 0 0 0 1px rgba(255, 255, 255, 0.13);
-  --site: oklch(0.16 0 0);
+  --site: #0a0a0b;
+  --panel: #131315;
+  --tile-from: #29292c;
+  --tile-to: #19191b;
+  --tile-line: rgb(255 255 255 / 0.1);
+  --tile-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 24px 40px -18px rgb(0 0 0 / 0.7);
+  --solid-from: #ffffff;
+  --solid-to: #dcdce0;
+  --solid-text: #0a0a0b;
+  --solid-line: rgb(255 255 255 / 0.9);
+  --soft-from: #2c2c2f;
+  --soft-to: #1c1c1e;
+  --soft-line: rgb(255 255 255 / 0.12);
+  --cloud: rgb(255 255 255 / 0.3);
+  --beam: rgb(255 255 255 / 0.1);
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  --card: #161618;
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: #19191b;
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.922 0 0);
   --primary-foreground: oklch(0.205 0 0);
@@ -322,12 +352,12 @@
   &::-webkit-slider-runnable-track {
     height: var(--track);
     border-radius: 999px;
-    background: linear-gradient(to right, var(--foreground) var(--fill), var(--muted) var(--fill));
+    background: linear-gradient(to right, var(--foreground) var(--fill), color-mix(in oklab, var(--foreground) 12%, transparent) var(--fill));
   }
   &::-moz-range-track {
     height: var(--track);
     border-radius: 999px;
-    background: linear-gradient(to right, var(--foreground) var(--fill), var(--muted) var(--fill));
+    background: linear-gradient(to right, var(--foreground) var(--fill), color-mix(in oklab, var(--foreground) 12%, transparent) var(--fill));
   }
   &::-webkit-slider-thumb {
     width: var(--thumb);
@@ -364,5 +394,139 @@
     box-shadow:
       0 2px 8px rgb(0 0 0 / 0.2),
       0 0 0 4px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+}
+
+/* The page's column: 76rem, with 1.25rem at the sides on a phone and 2rem from there up. */
+@utility wrap {
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
+
+  @media (width >= 40rem) {
+    width: min(100% - 4rem, 76rem);
+  }
+}
+
+@utility display-1 {
+  font-family: var(--font-host-grotesk), "Geist", sans-serif;
+  font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+@utility display-2 {
+  font-family: var(--font-host-grotesk), "Geist", sans-serif;
+  font-size: clamp(2rem, 3.9vw, 3.25rem);
+  font-weight: 450;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+/* Buttons: a pill lit from above. Solid is the page's one main action, soft everything else. */
+@utility pill-solid {
+  color: var(--solid-text);
+  background: linear-gradient(var(--solid-from), var(--solid-to));
+  box-shadow:
+    inset 0 1px 0 var(--solid-line),
+    0 8px 14px -10px rgb(0 0 0 / 0.55);
+}
+@utility pill-soft {
+  background: linear-gradient(var(--soft-from), var(--soft-to));
+  box-shadow:
+    inset 0 0 0 1px var(--soft-line),
+    0 6px 12px -10px rgb(0 0 0 / 0.4);
+}
+
+/* A piece of the product, floating on a sky. */
+@utility tile {
+  color: var(--foreground);
+  background: linear-gradient(var(--tile-from), var(--tile-to));
+  border-radius: 1.125rem;
+  box-shadow:
+    inset 0 0 0 1px var(--tile-line),
+    var(--tile-shadow);
+}
+
+/* A sky, from the logo's: one time of day for each part of the product. Clouds at the bottom, light from a corner. */
+.sky {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: linear-gradient(170deg, var(--sky-top), var(--sky-mid) 58%, var(--sky-low));
+}
+.sky::before,
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.sky::before {
+  background:
+    radial-gradient(38% 30% at 12% 104%, var(--cloud), transparent 72%),
+    radial-gradient(30% 22% at 34% 108%, var(--cloud), transparent 74%),
+    radial-gradient(44% 26% at 72% 110%, var(--cloud), transparent 72%),
+    radial-gradient(26% 34% at 98% 102%, var(--cloud), transparent 74%);
+}
+.sky::after {
+  background: linear-gradient(118deg, transparent 8%, var(--beam) 24%, transparent 40%, transparent 50%, var(--beam) 57%, transparent 68%);
+  filter: blur(18px);
+}
+.sky-day {
+  --sky-top: #8dbcff;
+  --sky-mid: #b9d7ff;
+  --sky-low: #e4f0ff;
+}
+.sky-dusk {
+  --sky-top: #c3b2f5;
+  --sky-mid: #f0c0cf;
+  --sky-low: #ffe0c2;
+}
+.sky-dawn {
+  --sky-top: #9fdcd2;
+  --sky-mid: #c6ebd8;
+  --sky-low: #eef7d9;
+}
+.sky-night {
+  --sky-top: #dfe3ec;
+  --sky-mid: #e9ecf3;
+  --sky-low: #f4f5f9;
+}
+.dark .sky-day {
+  --sky-top: #071d63;
+  --sky-mid: #1547b9;
+  --sky-low: #3f7fe6;
+}
+.dark .sky-dusk {
+  --sky-top: #1b1140;
+  --sky-mid: #64306f;
+  --sky-low: #c46a55;
+}
+.dark .sky-dawn {
+  --sky-top: #052b2e;
+  --sky-mid: #105b56;
+  --sky-low: #5d9c78;
+}
+.dark .sky-night {
+  --sky-top: #0f1118;
+  --sky-mid: #1b1f2c;
+  --sky-low: #333a50;
+}
+
+/* The menu's panel, under the header. */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@utility animate-menu-in {
+  animation: menu-in 180ms cubic-bezier(0.2, 0, 0, 1);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 }

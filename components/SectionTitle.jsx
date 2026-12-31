@@ -1,8 +1,12 @@
-export default function SectionTitle({ title, children }) {
+// A section's headline, centered. `soft` is its second half, in gray.
+export default function SectionTitle({ title, soft, children }) {
 	return (
-		<div className="mx-auto mb-12 max-w-2xl text-center">
-			<h2 className="font-display text-4xl leading-[1.08] font-[480] tracking-[-0.03em] text-balance sm:text-5xl">{title}</h2>
-			{children && <p className="mt-4 text-lg text-pretty text-muted-foreground">{children}</p>}
+		<div className="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
+			<h2 className="display-2 text-balance">
+				{title}
+				{soft && <span className="text-muted-foreground"> {soft}</span>}
+			</h2>
+			{children && <p className="mx-auto mt-4 max-w-xl text-lg text-balance text-muted-foreground">{children}</p>}
 		</div>
 	);
 }

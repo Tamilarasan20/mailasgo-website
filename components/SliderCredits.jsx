@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { Check, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -23,7 +23,7 @@ export default function SliderCredits({ packs, initialIndex = 0, freeMonths }) {
 	const step = barWidth + BAR_GAP;
 
 	return (
-		<div className="grid overflow-hidden rounded-3xl bg-card shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_2px_4px_rgb(0_0_0/0.03),0_24px_48px_-24px_rgb(0_0_0/0.16)] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] dark:shadow-border">
+		<div className="grid overflow-hidden rounded-[1.75rem] bg-panel lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
 			<div className="@container flex flex-col p-6 sm:p-9">
 				<div className="flex flex-col-reverse items-start gap-8 @sm:flex-row @sm:flex-wrap @sm:items-center @sm:justify-between @sm:gap-4">
 					<label htmlFor={`${id}-emails`} className="text-sm font-medium">
@@ -55,7 +55,7 @@ export default function SliderCredits({ packs, initialIndex = 0, freeMonths }) {
 					)}
 				</div>
 
-				<p className="mt-3 font-display text-6xl leading-none font-[440] tracking-[-0.03em] tabular-nums @sm:mt-8 sm:text-7xl">
+				<p className="mt-3 font-display text-6xl leading-none font-[450] tracking-[-0.045em] tabular-nums @sm:mt-8 sm:text-7xl">
 					{pack.emails}
 				</p>
 				<p className="mt-3 text-sm text-muted-foreground tabular-nums">
@@ -118,7 +118,7 @@ export default function SliderCredits({ packs, initialIndex = 0, freeMonths }) {
 				</div>
 			</div>
 
-			<div className="flex flex-col border-t border-border/70 bg-muted/40 p-6 sm:p-9 lg:border-t-0 lg:border-l">
+			<div className="flex flex-col m-2 mt-0 rounded-3xl bg-background p-6 shadow-[inset_0_0_0_1px_var(--tile-line)] sm:p-8 lg:mt-2 lg:ml-0">
 				<div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
 					<p className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
 						{pack.monthly ? "Monthly plan" : "One-time top-up"}
@@ -133,13 +133,13 @@ export default function SliderCredits({ packs, initialIndex = 0, freeMonths }) {
 					</p>
 				</div>
 				<p className="mt-3 flex items-baseline gap-1.5 tabular-nums">
-					<span className="text-5xl font-semibold tracking-tight">{shown.price}</span>
+					<span className="font-display text-5xl font-[450] tracking-[-0.03em]">{shown.price}</span>
 					{pack.monthly && <span className="text-muted-foreground">/{isYearly ? "year" : "month"}</span>}
 				</p>
 				<p className="mt-1.5 h-5 text-sm text-muted-foreground tabular-nums">{getPriceNote(pack, shown, isYearly)}</p>
 				<div className="mt-6 border-t border-border/70 pt-6">
 					<p className="text-xs font-medium text-muted-foreground">Everything included</p>
-					<ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-[13px]">
+					<ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
 						{INCLUDED.map((label) => (
 							<li key={label} className="flex items-center gap-2">
 								<Check className="size-3.5 shrink-0 text-muted-foreground" strokeWidth={2.5} />
@@ -149,10 +149,10 @@ export default function SliderCredits({ packs, initialIndex = 0, freeMonths }) {
 					</ul>
 				</div>
 				<div className="mt-auto pt-8">
-					<Button asChild size="lg" className="h-11 w-full text-[15px]">
+					<Button asChild size="lg" className="w-full">
 						<a href={shown.href} rel="nofollow" data-ml-goal="pricing_cta" data-ml-goal-plan={pack.key}>
 							{getButtonLabel(pack, shown)}
-							<ArrowRight data-icon="inline-end" />
+							<ChevronRight data-icon="inline-end" />
 						</a>
 					</Button>
 				</div>
