@@ -7,14 +7,14 @@ const textClass =
 // Privacy and Terms. sections: [id, title, content].
 export default function ArticleLegal({ title, intro, sections }) {
 	return (
-		<main className="px-4 pt-16 pb-28 sm:px-6 sm:pt-24 lg:px-8">
+		<main className="wrap pt-12 pb-28 sm:pt-20">
 			<article className={`mx-auto max-w-2xl ${textClass}`}>
-				<h1 className="font-display text-5xl leading-[1.02] font-[500] tracking-[-0.035em] text-foreground sm:text-6xl">{title}</h1>
+				<h1 className="display-1 text-foreground">{title}</h1>
 				<p className="mt-4 text-sm text-muted-foreground">Last updated {formatDate(UPDATED_AT)}</p>
 				<div className="mt-8 flex flex-col gap-4">{intro}</div>
 				{sections.map(([id, heading, content]) => (
 					<section key={id} id={id} className="scroll-mt-20 pt-12">
-						<h2 className="font-display text-3xl leading-tight font-[480] tracking-[-0.025em] text-foreground">{heading}</h2>
+						<h2 className="font-display text-3xl leading-tight font-[450] tracking-[-0.03em] text-foreground">{heading}</h2>
 						<div className="mt-4 flex flex-col gap-4">{content}</div>
 					</section>
 				))}

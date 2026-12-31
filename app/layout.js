@@ -4,7 +4,7 @@ import CookieChoice from "@/components/CookieChoice";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { newsreader } from "@/lib/fonts";
+import { hostGrotesk } from "@/lib/fonts";
 import { SITE_URL } from "@/lib/urls";
 import { cn } from "@/lib/utils";
 import "./globals.css";
@@ -23,11 +23,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
 	return (
-		<html lang="en" suppressHydrationWarning className={cn(geistSans.variable, geistMono.variable, newsreader.variable)}>
+		<html lang="en" suppressHydrationWarning className={cn(geistSans.variable, geistMono.variable, hostGrotesk.variable)}>
 			<body className="bg-site text-foreground">
 				<ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
 					<TooltipProvider delayDuration={200}>
-						<div className="flex min-h-dvh flex-col [--site-width:72rem]">
+						<div className="flex min-h-dvh flex-col">
 							<Header />
 							<div className="flex-1">{children}</div>
 							<Footer />

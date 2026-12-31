@@ -1,8 +1,9 @@
 import Link from "@/components/LinkSite";
-import { ArrowRight, BadgeCheck, Ban, FileCheck, ListChecks, MailCheck, ShieldBan, Timer, UserCheck } from "lucide-react";
+import { BadgeCheck, Ban, ChevronRight, FileCheck, ListChecks, MailCheck, ShieldBan, Timer, UserCheck } from "lucide-react";
+import CallToAction from "@/components/CallToAction";
 import ChartWeeks from "@/components/ChartWeeks";
 import SectionTitle from "@/components/SectionTitle";
-import { Button } from "@/components/ui/button";
+import Sky from "@/components/Sky";
 import { formatCompact, formatDate, formatDeliveryRate, formatNumber, formatPercent, formatSmallPercent } from "@/lib/format";
 import { getSiteData } from "@/lib/site-data";
 
@@ -22,7 +23,7 @@ export default async function OpenPage() {
 			{stats && <Weeks data={data} />}
 			{stats && <HowWeCount data={data} />}
 			<Protection data={data} />
-			<FinalCall data={data} />
+			<CallToAction data={data} place="deliverability_end" />
 		</main>
 	);
 }
@@ -42,45 +43,39 @@ function Numbers({ data }) {
 				[formatNumber(firstSend.emails), "First step of a first send", "The rest of your list follows once its results are in. Contacts are unlimited"],
 			];
 	return (
-		<section className="relative px-4 pt-16 pb-20 sm:px-6 sm:pt-24 lg:px-8">
-			<div
-				aria-hidden
-				className="pointer-events-none absolute inset-x-0 top-0 h-[34rem] [background-image:radial-gradient(color-mix(in_oklab,var(--color-foreground)_14%,transparent)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_70%)]"
-			/>
-			<div className="relative mx-auto max-w-6xl">
-				<header className="mx-auto flex max-w-2xl flex-col items-center text-center">
-					<h1 className="font-display text-[2.6rem] leading-[1.02] font-[520] tracking-[-0.035em] text-balance sm:text-6xl lg:text-[4rem]">
-						{stats ? "Our delivery numbers, " : "Built to land "}
-						<span className="bg-[linear-gradient(transparent_62%,color-mix(in_oklab,var(--color-foreground)_16%,transparent)_62%)]">{stats ? "in the open" : "in the inbox"}</span>
-					</h1>
-					<p className="mt-6 max-w-xl text-lg text-balance text-muted-foreground">
-						{stats
-							? "How many of the emails we send arrive, bounce or get marked as spam. Good weeks and bad ones."
-							: "Every send is checked before it goes out and while it goes out. These are the limits it's held to."}
-					</p>
-				</header>
-				<dl className="mt-12 grid overflow-hidden rounded-3xl border border-border/70 bg-card sm:mt-14 md:grid-cols-3">
+		<section className="wrap pt-12 pb-16 sm:pt-20 sm:pb-24">
+			<h1 className="display-1 max-w-4xl text-balance">
+				{stats ? "Our delivery numbers, " : "Built to land "}
+				<span className="text-muted-foreground">{stats ? "in the open" : "in the inbox"}</span>
+			</h1>
+			<p className="mt-6 max-w-xl text-lg text-pretty text-muted-foreground sm:text-xl">
+				{stats
+					? "How many of the emails we send arrive, bounce or get marked as spam. Good weeks and bad ones."
+					: "Every send is checked before it goes out and while it goes out. These are the limits it's held to."}
+			</p>
+			<Sky tone="day" className="mt-10 sm:mt-14">
+				<dl className="grid gap-3 p-4 sm:p-10 md:grid-cols-3">
 					{items.map(([value, label, text]) => (
-						<div key={label} className="flex flex-col border-border/70 px-6 py-7 not-first:border-t sm:px-8 sm:py-9 md:not-first:border-t-0 md:not-first:border-l">
-							<dt className="text-[15px] font-medium tracking-tight">{label}</dt>
-							<dd className="order-first mb-4 font-display text-[3.5rem] leading-[0.9] font-[440] tracking-[-0.04em] tabular-nums sm:text-[4.25rem]">{value}</dd>
-							<dd className="mt-1 text-sm text-pretty text-muted-foreground">{text}</dd>
+						<div key={label} className="tile flex flex-col rounded-3xl p-6 sm:p-7">
+							<dt className="text-lg font-medium">{label}</dt>
+							<dd className="order-first mb-6 font-display text-6xl leading-none font-[450] tracking-[-0.045em] tabular-nums">{value}</dd>
+							<dd className="mt-1.5 text-[15px] text-pretty text-muted-foreground">{text}</dd>
 						</div>
 					))}
 				</dl>
-				<p className="mt-4 text-center text-sm text-pretty text-muted-foreground">
-					{stats ? (
-						<>
-							All time, since {formatDate(stats.since)}.{" "}
-							<Link href="#count" className="font-medium whitespace-nowrap text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground">
-								How we count
-							</Link>
-						</>
-					) : (
-						"MailAsGo is new. Our own delivery, bounce and spam rates will show here, live."
-					)}
-				</p>
-			</div>
+			</Sky>
+			<p className="mt-4 text-sm text-pretty text-muted-foreground">
+				{stats ? (
+					<>
+						All time, since {formatDate(stats.since)}.{" "}
+						<Link href="#count" className="font-medium whitespace-nowrap text-foreground underline underline-offset-4">
+							How we count
+						</Link>
+					</>
+				) : (
+					"MailAsGo is new. Our own delivery, bounce and spam rates will show here, live."
+				)}
+			</p>
 		</section>
 	);
 }
@@ -102,9 +97,9 @@ function Weeks({ data }) {
 	];
 	const orNone = (value) => (value === null ? "None yet" : formatPercent(value));
 	return (
-		<section id="weeks" className="scroll-mt-20 px-4 py-20 sm:px-6 lg:px-8">
+		<section id="weeks" className="wrap scroll-mt-20 py-16 sm:py-24">
 			<SectionTitle title="Week by week" />
-			<div className="mx-auto grid max-w-6xl gap-4 lg:grid-cols-2">
+			<div className="grid gap-4 lg:grid-cols-2">
 				<ChartWeeks
 					title="Emails delivered"
 					text="Accepted by mailbox providers."
@@ -163,8 +158,8 @@ function Weeks({ data }) {
 
 function HowWeCount({ data }) {
 	return (
-		<section id="count" className="scroll-mt-20 px-4 pb-20 sm:px-6 lg:px-8">
-			<div className="mx-auto max-w-3xl text-[15px] leading-7 text-pretty text-muted-foreground">
+		<section id="count" className="wrap scroll-mt-20 pb-20">
+			<div className="max-w-3xl text-[15px] leading-7 text-pretty text-muted-foreground">
 				<h2 className="mb-2 font-medium text-foreground">How we count</h2>
 				<p>
 					We count the emails customers send through MailAsGo: issues, automations, and welcome, confirmation and last-chance emails. Test emails and the
@@ -234,48 +229,26 @@ function Protection({ data }) {
 		],
 	];
 	return (
-		<section id="protection" className="scroll-mt-20 px-4 py-10 sm:px-6 lg:px-8">
-			<div className="mx-auto max-w-6xl rounded-3xl border border-border/70 bg-card px-5 py-16 sm:px-12 sm:py-20">
-				<SectionTitle title="How we keep your emails out of spam">Built in, from the first signup to the last send.</SectionTitle>
-				<ul className="mx-auto grid max-w-5xl gap-px overflow-hidden rounded-2xl border border-border/70 bg-border/70 md:grid-cols-2">
-					{items.map(([Icon, title, text, href]) => (
-						<li key={title} className="flex flex-col items-start bg-card p-6 sm:p-8">
-							<span className="grid size-9 place-items-center rounded-xl bg-foreground/[0.06] ring-1 ring-foreground/10">
-								<Icon className="size-4" />
-							</span>
-							<h3 className="mt-5 text-lg font-semibold tracking-tight">{title}</h3>
-							<p className="mt-2 mb-4 text-[15px] leading-7 text-pretty text-muted-foreground">{text}</p>
-							<Link href={href} aria-label={`Learn more: ${title}`} className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium hover:underline">
-								Learn more <ArrowRight className="size-3.5" />
+		<section id="protection" className="wrap scroll-mt-20 py-16 sm:py-24">
+			<h2 className="display-2">
+				Eight checks <span className="text-muted-foreground">between you and spam.</span>
+			</h2>
+			<ul className="mt-10 grid gap-x-16 sm:mt-14 md:grid-cols-2">
+				{items.map(([Icon, title, text, href]) => (
+					<li key={title} className="flex gap-5 border-t border-border py-7">
+						<span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-2xl bg-panel">
+							<Icon className="size-5" />
+						</span>
+						<div>
+							<h3 className="text-lg font-medium">{title}</h3>
+							<p className="mt-1.5 text-[15px] leading-relaxed text-pretty text-muted-foreground">{text}</p>
+							<Link href={href} aria-label={`Learn more: ${title}`} className="mt-1 inline-flex items-center gap-1 py-2 text-[15px] font-medium">
+								Learn more <ChevronRight className="size-4" />
 							</Link>
-						</li>
-					))}
-				</ul>
-			</div>
-		</section>
-	);
-}
-
-function FinalCall({ data }) {
-	return (
-		<section className="px-4 pt-20 pb-28 sm:px-6 lg:px-8">
-			<div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-				<h2 className="font-display text-5xl leading-[1.02] font-[480] tracking-[-0.035em] text-balance sm:text-6xl">Pay only for what you send</h2>
-				<p className="mt-6 max-w-md text-lg text-pretty text-muted-foreground">
-					From {data.fromPrice} for {data.fromEmails} emails. No subscription, and credits never expire.
-				</p>
-				<div className="mt-8 flex flex-wrap justify-center gap-3">
-					<Button asChild size="lg">
-						<Link href="/signin" data-ml-goal="signup_click" data-ml-goal-place="deliverability_end">
-							Get started
-							<ArrowRight data-icon="inline-end" />
-						</Link>
-					</Button>
-					<Button asChild size="lg" variant="outline">
-						<Link href="/#pricing">See pricing</Link>
-					</Button>
-				</div>
-			</div>
+						</div>
+					</li>
+				))}
+			</ul>
 		</section>
 	);
 }

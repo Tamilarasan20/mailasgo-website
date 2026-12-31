@@ -4,31 +4,46 @@ import { useRef } from "react";
 import { Menu } from "lucide-react";
 import Link from "@/components/LinkSite";
 import { Button } from "@/components/ui/button";
+import { MENUS } from "@/lib/navigation";
 
-// The header's links on phones. A link closes the menu itself: one to a part of the same page loads nothing.
-export default function MenuMobile({ links }) {
+// The header's links on phones and tablets. A link closes the menu itself: one to a part of the same page loads nothing.
+export default function MenuMobile() {
 	const ref = useRef(null);
+	const close = () => ref.current.hidePopover();
 	return (
 		<>
-			<Button variant="ghost" size="icon-sm" popoverTarget="site-menu" aria-label="Menu" className="sm:hidden">
-				<Menu />
+			<Button variant="ghost" size="icon" popoverTarget="site-menu" aria-label="Menu" className="size-11 lg:hidden">
+				<Menu className="size-5" />
 			</Button>
-			<div
+			<nav
 				ref={ref}
 				id="site-menu"
 				popover="auto"
-				className="inset-x-3 top-16 bottom-auto m-0 w-auto rounded-2xl bg-popover p-2 text-popover-foreground shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_16px_40px_-12px_rgb(0_0_0/0.3)] sm:hidden dark:shadow-border"
+				aria-label="Menu"
+				className="inset-x-3 top-16 bottom-auto m-0 max-h-[calc(100dvh-5rem)] w-auto overflow-y-auto rounded-3xl bg-popover p-4 text-popover-foreground shadow-[inset_0_0_0_1px_var(--tile-line),0_30px_60px_-20px_rgb(0_0_0/0.5)] lg:hidden"
 			>
-				<ul className="flex flex-col">
-					{links.map(({ href, label }) => (
-						<li key={href}>
-							<Link href={href} onClick={() => ref.current.hidePopover()} className="flex h-11 items-center rounded-lg px-3 text-[15px] font-medium transition-colors hover:bg-muted">
-								{label}
-							</Link>
-						</li>
-					))}
-				</ul>
-			</div>
+				<Link href="/pricing" onClick={close} className="flex h-12 items-center rounded-xl px-3 text-lg font-medium">
+					Pricing
+				</Link>
+				{MENUS.map(({ label, links }) => (
+					<div key={label} className="mt-3 border-t border-border pt-4">
+						<p className="px-3 text-sm text-muted-foreground">{label}</p>
+						<ul className="mt-1 grid sm:grid-cols-2">
+							{links.map(({ href, label: name, icon: Icon }) => (
+								<li key={href}>
+									<Link href={href} onClick={close} className="flex h-12 items-center gap-3 rounded-xl px-3 text-base font-medium transition-colors hover:bg-foreground/[0.05]">
+										<Icon className="size-4 text-muted-foreground" />
+										{name}
+									</Link>
+								</li>
+							))}
+						</ul>
+					</div>
+				))}
+				<Button asChild variant="outline" size="lg" className="mt-4 w-full">
+					<Link href="/signin">Sign in</Link>
+				</Button>
+			</nav>
 		</>
 	);
 }

@@ -22,9 +22,7 @@ export default async function Image() {
 				width: "100%",
 				height: "100%",
 				padding: 72,
-				backgroundColor: "#0d0d0d",
-				backgroundImage: "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.12) 1.5px, transparent 0)",
-				backgroundSize: "28px 28px",
+				backgroundImage: "linear-gradient(170deg, #071d63, #1547b9 58%, #3f7fe6)",
 				fontFamily: "Geist",
 				color: "#fafafa",
 			}}
@@ -35,7 +33,7 @@ export default async function Image() {
 			</div>
 			<div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
 				<span style={{ fontSize: 84, fontWeight: 600, lineHeight: 1.05, letterSpacing: -3.4 }}>Pay-as-you-go newsletters</span>
-				<span style={{ fontSize: 34, color: "#a3a3a3" }}>No subscription. Credits never expire. Unlimited subscribers.</span>
+				<span style={{ fontSize: 34, color: "rgba(255,255,255,0.85)" }}>No subscription. Credits never expire. Unlimited subscribers.</span>
 			</div>
 		</div>,
 		{

@@ -1,8 +1,8 @@
-import { ArrowRight } from "lucide-react";
-import Link from "@/components/LinkSite";
-import { Button } from "@/components/ui/button";
+import CallToAction from "@/components/CallToAction";
+import Faq from "@/components/Faq";
 import { DEFINITION, NOT_MAILGO } from "@/lib/identity";
 import { getSiteData } from "@/lib/site-data";
+import { cn } from "@/lib/utils";
 
 export const metadata = {
 	title: { absolute: "MailAsGo vs MailCheap, Unitpost and Mailgo" },
@@ -32,36 +32,46 @@ const CHOICES = [
 	["Mailgo", "You do cold sales outreach. MailAsGo only allows email to people who agreed to get it."],
 ];
 
+const QUESTIONS = [
+	["Is MailAsGo the same as Mailgo?", `No. ${NOT_MAILGO}`],
+	[
+		"Is MailAsGo the same as MailCheap?",
+		"No. MailAsGo is built on the open-source MailCheap project and run separately. The main difference is how you pay: MailCheap is a subscription with a monthly email limit, and MailAsGo sells credits that never expire.",
+	],
+];
+
 export default async function ComparePage() {
 	const data = await getSiteData();
 	return (
-		<main className="px-4 pt-16 pb-28 sm:px-6 sm:pt-24 lg:px-8">
-			<div className="mx-auto max-w-5xl">
-				<header className="max-w-3xl">
-					<h1 className="font-display text-4xl leading-[1.05] font-[500] tracking-[-0.035em] text-balance sm:text-6xl">MailAsGo vs MailCheap, Unitpost and Mailgo</h1>
-					<p className="mt-6 text-lg text-pretty text-muted-foreground">{DEFINITION}</p>
-				</header>
+		<main className="overflow-x-clip">
+			<header className="wrap pt-12 pb-10 sm:pt-20 sm:pb-14">
+				<h1 className="display-1 max-w-4xl text-balance">
+					MailAsGo vs <span className="text-muted-foreground">MailCheap, Unitpost and Mailgo</span>
+				</h1>
+				<p className="mt-6 max-w-2xl text-lg text-pretty text-muted-foreground sm:text-xl">{DEFINITION}</p>
+			</header>
 
-				<div className="mt-12 overflow-x-auto rounded-2xl border border-border/70 bg-card" tabIndex={0} role="region" aria-label="Comparison table">
-					<table className="w-full min-w-[52rem] text-left text-sm">
+			<section className="wrap pb-16 sm:pb-24">
+				<div className="overflow-x-auto rounded-[1.75rem] bg-panel p-2" tabIndex={0} role="region" aria-label="Comparison table">
+					<table className="w-full min-w-[56rem] border-separate border-spacing-0 text-left text-[15px]">
 						<thead>
-							<tr className="border-b border-border/70">
+							<tr>
 								<td className="p-4" />
-								{NAMES.map((name) => (
-									<th key={name} scope="col" className="p-4 text-base font-medium">
+								{NAMES.map((name, index) => (
+									<th key={name} scope="col" className={cn("p-4 text-lg font-medium", index === 0 && "rounded-t-3xl bg-background")}>
 										{name}
 									</th>
 								))}
 							</tr>
 						</thead>
-						<tbody className="divide-y divide-border/70">
+						<tbody className="[&_tr:last-child>td:nth-child(2)]:rounded-b-3xl">
 							{getRows(data).map(([label, ...values]) => (
 								<tr key={label}>
-									<th scope="row" className="p-4 align-top font-normal text-muted-foreground">
+									<th scope="row" className="border-t border-border p-4 align-top font-normal text-muted-foreground">
 										{label}
 									</th>
 									{values.map((value, index) => (
-										<td key={NAMES[index]} className={index === 0 ? "p-4 align-top font-medium" : "p-4 align-top"}>
+										<td key={NAMES[index]} className={cn("border-t border-border p-4 align-top", index === 0 && "bg-background font-medium")}>
 											{value}
 										</td>
 									))}
@@ -73,38 +83,22 @@ export default async function ComparePage() {
 				<p className="mt-4 text-sm text-pretty text-muted-foreground">
 					From each company&apos;s own website on {CHECKED_ON}. Mailgo&apos;s price is its lowest listed one; the others are paid monthly. Prices change, so check theirs before you choose.
 				</p>
+			</section>
 
-				<section className="mt-20 max-w-3xl">
-					<h2 className="font-display text-3xl font-[480] tracking-[-0.03em] sm:text-4xl">Which one fits</h2>
-					<dl className="mt-6 flex flex-col gap-5">
-						{CHOICES.map(([name, text]) => (
-							<div key={name}>
-								<dt className="font-medium">{name}</dt>
-								<dd className="mt-1 text-pretty text-muted-foreground">{text}</dd>
-							</div>
-						))}
-					</dl>
-				</section>
+			<section className="wrap py-16 sm:py-24">
+				<h2 className="display-2">Which one fits</h2>
+				<ul className="mt-10 grid gap-3 sm:mt-14 sm:grid-cols-2">
+					{CHOICES.map(([name, text], index) => (
+						<li key={name} className={cn("rounded-[1.75rem] p-7 sm:p-9", index === 0 ? "sky sky-day" : "bg-panel")}>
+							<h3 className="font-display text-3xl font-[450] tracking-[-0.03em]">{name}</h3>
+							<p className={cn("mt-4 text-[17px] text-pretty", index > 0 && "text-muted-foreground")}>{text}</p>
+						</li>
+					))}
+				</ul>
+			</section>
 
-				<section className="mt-16 max-w-3xl">
-					<h2 className="font-display text-3xl font-[480] tracking-[-0.03em] sm:text-4xl">Is MailAsGo the same as Mailgo?</h2>
-					<p className="mt-4 text-pretty text-muted-foreground">No. {NOT_MAILGO}</p>
-				</section>
-
-				<section className="mt-16 max-w-3xl">
-					<h2 className="font-display text-3xl font-[480] tracking-[-0.03em] sm:text-4xl">Is MailAsGo the same as MailCheap?</h2>
-					<p className="mt-4 text-pretty text-muted-foreground">
-						No. MailAsGo is built on the open-source MailCheap project and run separately. The main difference is how you pay: MailCheap is a subscription with a monthly email limit, and MailAsGo sells credits that never expire.
-					</p>
-				</section>
-
-				<Button asChild size="lg" className="mt-14">
-					<Link href="/signin" data-ml-goal="signup_click" data-ml-goal-place="compare_end">
-						Get started
-						<ArrowRight data-icon="inline-end" />
-					</Link>
-				</Button>
-			</div>
+			<Faq questions={QUESTIONS} />
+			<CallToAction data={data} place="compare_end" />
 		</main>
 	);
 }

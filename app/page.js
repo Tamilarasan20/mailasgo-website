@@ -1,16 +1,23 @@
-import Link from "@/components/LinkSite";
-import { ArrowRight, FileUp, Mail, Users } from "lucide-react";
+import { ChevronRight, CircleCheck, Coins, Mail, Send, UserPlus } from "lucide-react";
+import { AgentLogos, ApprovalCard, Ask, Tool } from "@/components/AgentChat";
+import CallToAction from "@/components/CallToAction";
+import Faq from "@/components/Faq";
+import { FeatureRow, LinkMore, StartButtons } from "@/components/Feature";
 import HeroHeadline from "@/components/HeroHeadline";
+import HeroScenes from "@/components/HeroScenes";
+import JobTabs from "@/components/JobTabs";
 import JsonLd from "@/components/JsonLd";
-import LandingAgents from "@/components/LandingAgents";
-import LandingFeatures from "@/components/LandingFeatures";
 import LandingPreview from "@/components/LandingPreview";
+import Link from "@/components/LinkSite";
+import MoveFrom from "@/components/MoveFrom";
 import SectionTitle from "@/components/SectionTitle";
-import StatsDelivery from "@/components/StatsDelivery";
+import Sky from "@/components/Sky";
 import SliderCredits from "@/components/SliderCredits";
-import { Button } from "@/components/ui/button";
+import StatsDelivery from "@/components/StatsDelivery";
+import { Flow, Tile, TileRow } from "@/components/Tiles";
 import { getComparisons } from "@/lib/comparisons";
-import { getFaqSchema, getSiteSchema, NOT_MAILGO } from "@/lib/identity";
+import { getSiteSchema } from "@/lib/identity";
+import { getQuestions } from "@/lib/questions";
 import { getSiteData } from "@/lib/site-data";
 
 export async function generateMetadata() {
@@ -24,268 +31,245 @@ export async function generateMetadata() {
 
 export default async function HomePage() {
 	const data = await getSiteData();
+	const questions = getQuestions(data);
 	return (
 		<main className="overflow-x-clip">
 			<JsonLd data={getSiteSchema(data)} />
-			<JsonLd data={getFaqSchema(getQuestions(data))} />
 			<Hero data={data} />
-			<StatsDelivery data={data} />
+			<section className="wrap py-16 sm:py-24">
+				<SectionTitle title="What do you want to send?" />
+				<JobTabs />
+			</section>
+			<Parts />
+			<section className="wrap py-16 sm:py-24">
+				<SectionTitle title="Take a look inside." soft="Click around." />
+				<LandingPreview />
+			</section>
 			<Agents />
-			<Features />
-			<HowCreditsWork data={data} />
-			<Truths data={data} />
-			<WhyMailAsGo />
+			<InTheBox />
+			<PerEmail data={data} />
+			<StatsDelivery data={data} />
 			<Pricing data={data} />
-			<Faq data={data} />
-			<FinalCall data={data} />
+			<MoveFrom />
+			<Faq questions={Object.values(questions)} />
+			<CallToAction data={data} place="home_end" title="Bring your list. Pay for what you send." />
 		</main>
 	);
 }
 
 function Hero({ data }) {
 	return (
-		<section className="relative px-4 pt-16 pb-20 sm:px-6 sm:pt-24 lg:px-8">
-			<div
-				aria-hidden
-				className="pointer-events-none absolute inset-x-0 top-0 h-[34rem] [background-image:radial-gradient(color-mix(in_oklab,var(--color-foreground)_14%,transparent)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_70%)]"
-			/>
-			<div className="relative mx-auto flex max-w-4xl flex-col items-center text-center">
-				<p className="mb-7 rounded-full border border-border/70 bg-card/60 px-4 py-1.5 text-sm font-medium text-foreground/85 backdrop-blur sm:text-base">
-					No subscription · Credits never expire · Unlimited subscribers
-				</p>
+		<section className="wrap grid items-center gap-10 pt-10 pb-16 sm:pt-14 sm:pb-24 lg:grid-cols-[1.08fr_1fr] lg:gap-12">
+			<div>
 				<HeroHeadline comparisons={getComparisons(data.dearestRateCents)} />
-				<p className="mt-6 max-w-xl text-lg text-pretty text-muted-foreground">
-					Buy emails once and use them whenever you send. From {data.fromPrice} for {data.fromEmails} emails.
+				<p className="mt-6 max-w-md text-lg text-muted-foreground sm:text-xl">
+					Buy emails once, use them whenever you send. From {data.fromPrice} for {data.fromEmails} emails.
 				</p>
-				<div className="mt-8 flex flex-wrap justify-center gap-3">
-					<Button asChild size="lg">
-						<Link href="/signin" data-ml-goal="signup_click" data-ml-goal-place="hero">
-							Get started
-							<ArrowRight data-icon="inline-end" />
-						</Link>
-					</Button>
-					<Button asChild size="lg" variant="outline">
-						<Link href="/#pricing">See pricing</Link>
-					</Button>
+				<StartButtons place="hero" second={["/pricing", "See pricing"]} className="mt-8" />
+				<div className="mt-10 flex items-center gap-4 text-[15px] text-muted-foreground">
+					<AgentLogos size={26} className="gap-2" />
+					<Link href="/ai" className="font-medium underline-offset-4 hover:text-foreground hover:underline">
+						Works with your AI
+					</Link>
 				</div>
 			</div>
-			<div className="relative mt-16 sm:mt-20">
-				<LandingPreview />
-			</div>
+			<HeroScenes />
 		</section>
 	);
 }
 
-function Truths({ data }) {
+function Parts() {
+	const parts = [
+		{
+			href: "/newsletters",
+			tone: "day",
+			title: "Newsletters",
+			text: "Write it, send it, read the numbers.",
+			drawing: <TileRow icon={Mail} title="Growing a list for free" text="The Growth Letter" end="8:00" />,
+		},
+		{
+			href: "/automations",
+			tone: "dusk",
+			title: "Automations",
+			text: "Set it up once. It keeps going.",
+			drawing: (
+				<Flow
+					steps={[
+						[UserPlus, "Someone joins", "Your newsletter"],
+						[Send, "Welcome them", "Right away"],
+					]}
+				/>
+			),
+		},
+		{
+			href: "/contacts",
+			tone: "dawn",
+			title: "Contacts",
+			text: "Keep everyone. It costs nothing.",
+			drawing: (
+				<Tile className="flex items-end justify-between p-4">
+					<span>
+						<span className="block text-[13px] text-muted-foreground">Active contacts</span>
+						<span className="font-display text-4xl font-[450] tracking-[-0.03em] tabular-nums">10,482</span>
+					</span>
+					<span className="text-sm font-medium">$0 a month</span>
+				</Tile>
+			),
+		},
+	];
 	return (
-		<section className="px-4 pb-24 sm:px-6 lg:px-8">
-			<div className="mx-auto grid max-w-5xl overflow-hidden rounded-2xl border border-border/70 bg-card sm:grid-cols-3">
-				{[
-					["$0", "a month when you don't send"],
-					["Unlimited", "subscribers on every pack"],
-					[data.bestRate, "per 1,000 emails, at the largest pack"],
-				].map(([value, label], index) => (
-					<div key={index} className="flex flex-col items-center gap-2 border-border/70 px-6 py-8 text-center not-first:border-t sm:not-first:border-t-0 sm:not-first:border-l">
-						<span className="flex h-14 items-center font-display text-5xl font-[440] tracking-[-0.03em] tabular-nums">{value}</span>
-						<span className="text-sm text-muted-foreground">{label}</span>
-					</div>
+		<section className="wrap py-16 sm:py-24">
+			<SectionTitle title="Newsletters, automations, contacts." soft="One pack covers it." />
+			<ul className="grid gap-3 lg:grid-cols-3">
+				{parts.map(({ href, tone, title, text, drawing }) => (
+					<li key={href}>
+						<Link href={href} className="group block rounded-[1.75rem] outline-none focus-visible:ring-3 focus-visible:ring-ring">
+							<Sky tone={tone} className="flex h-[26rem] flex-col p-7">
+								<h3 className="font-display text-3xl font-[450] tracking-[-0.03em]">{title}</h3>
+								<p className="mt-2 text-[17px] text-foreground/80">{text}</p>
+								<div aria-hidden className="my-auto transition-transform duration-300 group-hover:-translate-y-1">
+									{drawing}
+								</div>
+								<span className="pill-soft flex h-9 w-fit items-center gap-1 rounded-full px-4 text-sm font-medium">
+									Explore <ChevronRight className="size-4" />
+								</span>
+							</Sky>
+						</Link>
+					</li>
 				))}
-			</div>
+			</ul>
 		</section>
 	);
 }
 
 function Agents() {
 	return (
-		<section id="agents" className="scroll-mt-20 px-4 pt-24 pb-12 sm:px-6 lg:px-8">
-			<SectionTitle title="Tell your agent. Approve the send.">
-				ChatGPT, Claude, Cursor or Codex writes, tests and schedules your newsletter through MailAsGo, and asks you before it goes out.
+		<section id="agents" className="wrap scroll-mt-20 py-16 sm:py-24">
+			<SectionTitle title="Tell your agent." soft="Approve the send.">
+				ChatGPT, Claude or Cursor does the work. Nothing goes out until you say so.
 			</SectionTitle>
-			<LandingAgents />
+			<Sky tone="night" aria-hidden className="grid items-center gap-10 p-5 py-10 sm:p-12 lg:grid-cols-[1.25fr_1fr]">
+				<div className="flex flex-col gap-4">
+					<Ask>Write Tuesday&apos;s issue from my notes. Keep it short.</Ask>
+					<Tool name="create_campaign" result="Draft saved" />
+					<Tool name="send_test_email" result="Test sent to you" />
+					<Ask>Good. Schedule it for 8.</Ask>
+					<Tool name="schedule_campaign" result="Waiting for you" isWaiting />
+				</div>
+				<ApprovalCard className="mx-auto" />
+			</Sky>
+			<div className="mt-6 flex flex-wrap justify-center gap-x-8">
+				<LinkMore href="/ai">How it works</LinkMore>
+				<LinkMore href="/docs/mcp">Connect your agent</LinkMore>
+			</div>
 		</section>
 	);
 }
 
-function Features() {
-	return (
-		<section id="features" className="scroll-mt-20 px-4 py-24 sm:px-6 lg:px-8">
-			<SectionTitle title="The rest is built in">Every feature comes with every pack. No upgrades, no add-ons.</SectionTitle>
-			<LandingFeatures />
-		</section>
-	);
-}
+const BOX = [
+	{
+		title: "Send",
+		links: [
+			["/newsletters", "Campaigns"],
+			["/newsletters#schedule", "Scheduling"],
+			["/newsletters#themes", "Themes and templates"],
+			["/automations", "Automations"],
+			["/newsletters#report", "Reports"],
+		],
+	},
+	{
+		title: "Grow",
+		links: [
+			["/newsletters#website", "Newsletter website"],
+			["/contacts#signups", "Signup forms"],
+			["/contacts#signups", "Double opt-in"],
+			["/contacts#segments", "Segments and tags"],
+			["/migrate", "Imports"],
+		],
+	},
+	{
+		title: "Connect",
+		links: [
+			["/ai", "AI agents"],
+			["/docs/api", "API"],
+			["/docs/webhooks", "Webhooks"],
+			["/help/sender-addresses", "Your own domain"],
+			["/open", "Deliverability"],
+		],
+	},
+];
 
-function HowCreditsWork({ data }) {
-	const steps = [
-		["Buy a pack", `From ${data.fromPrice} for ${data.fromEmails} emails. One payment, nothing recurring.`],
-		["Send when you want", "One email to one reader uses one credit. A week off costs nothing."],
-		["Top up when you run low", "Your credits never expire, so a pack lasts as long as you need it to."],
-	];
+function InTheBox() {
 	return (
-		<section className="px-4 py-24 sm:px-6 lg:px-8">
-			<SectionTitle title="Pay for emails, not for people">
-				Most newsletter platforms charge by the size of your list, so you pay every month for readers who rarely open. MailAsGo charges for the emails you send.
-			</SectionTitle>
-			<div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-3">
-				{steps.map(([title, text], index) => (
-					<div key={title} className="rounded-2xl border border-border/70 bg-card p-6">
-						<span className="font-mono text-xs text-muted-foreground">0{index + 1}</span>
-						<h3 className="mt-3 text-lg font-medium">{title}</h3>
-						<p className="mt-1.5 text-sm text-pretty text-muted-foreground">{text}</p>
+		<section id="features" className="wrap scroll-mt-20 py-16 sm:py-24">
+			<h2 className="display-2">
+				Everything in the box. <span className="text-muted-foreground">With every pack.</span>
+			</h2>
+			<div className="mt-10 grid gap-x-12 gap-y-10 sm:mt-14 md:grid-cols-3">
+				{BOX.map(({ title, links }) => (
+					<div key={title}>
+						<h3 className="pb-3 text-[15px] text-muted-foreground">{title}</h3>
+						<ul className="divide-y divide-border border-t border-border">
+							{links.map(([href, label]) => (
+								<li key={label}>
+									<Link href={href} className="group flex items-center justify-between py-4 text-lg font-medium">
+										{label}
+										<ChevronRight aria-hidden className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+									</Link>
+								</li>
+							))}
+						</ul>
 					</div>
 				))}
 			</div>
-			<div className="mx-auto mt-4 max-w-5xl rounded-2xl border border-border/70 bg-card p-6 sm:p-8">
-				<p className="text-xs tracking-wide text-muted-foreground uppercase">An example</p>
-				<p className="mt-3 max-w-3xl font-display text-2xl leading-snug font-[460] tracking-[-0.02em] text-pretty sm:text-3xl">
-					40,000 subscribers and one issue a month is 40,000 emails. The 75,000 email pack covers almost two months, and the subscribers themselves cost nothing.
-				</p>
-			</div>
 		</section>
 	);
 }
 
-function WhyMailAsGo() {
+function PerEmail({ data }) {
 	return (
-		<section className="px-4 py-24 sm:px-6 lg:px-8">
-			<div className="mx-auto max-w-2xl">
-				<h2 className="font-display text-4xl leading-[1.08] font-[480] tracking-[-0.03em] sm:text-5xl">Why MailAsGo</h2>
-				<div className="mt-8 flex flex-col gap-5 text-[17px] leading-relaxed text-pretty text-foreground/85">
-					<p>
-						Newsletter platforms bill you for the size of your list. Every reader you gain raises your price, even the ones who haven&apos;t opened an email in a year.
-					</p>
-					<p>That never made sense to us. What costs money is sending email, so that&apos;s the only thing MailAsGo charges for.</p>
-					<p>We built it around three ideas:</p>
-					<ol className="flex list-decimal flex-col gap-3 pl-6">
-						<li>
-							<strong className="font-medium text-foreground">Pay as you go.</strong> Buy credits, send, top up. Nothing expires and nothing renews on its own.
-						</li>
-						<li>
-							<strong className="font-medium text-foreground">Every subscriber is free.</strong> Grow your list as big as you like, and keep the readers who only open now and then.
-						</li>
-						<li>
-							<strong className="font-medium text-foreground">Built on open source.</strong> MailAsGo runs on the open-source MailCheap project.
-						</li>
-					</ol>
-					<p className="text-muted-foreground">— TK, founder of MailAsGo</p>
-				</div>
-			</div>
-		</section>
+		<FeatureRow
+			title="Pay for emails,"
+			soft="not for people."
+			text="Other platforms charge for the size of your list. Here a big list costs nothing to keep."
+			points={[
+				[Coins, `Buy a pack, from ${data.fromPrice}`],
+				[Send, "One email to one reader uses one credit"],
+				[CircleCheck, "Top up when you run low, or don't"],
+			]}
+			more={["/pricing", "How credits work"]}
+			flip
+		>
+			<Sky tone="day" className="grid place-items-center px-5 py-14 sm:px-12 sm:py-20">
+				<Tile className="w-full max-w-sm rounded-3xl p-6">
+					<p className="text-[15px] text-muted-foreground">An example</p>
+					<dl className="mt-4 divide-y divide-border">
+						{[
+							["Subscribers", "40,000"],
+							["Issues a month", "1"],
+							["Emails a month", "40,000"],
+							["A 75,000 pack lasts", "Almost 2 months"],
+							["Cost of keeping the list", "$0"],
+						].map(([label, value]) => (
+							<div key={label} className="flex justify-between gap-4 py-3.5 text-[15px]">
+								<dt className="text-muted-foreground">{label}</dt>
+								<dd className="font-medium whitespace-nowrap tabular-nums">{value}</dd>
+							</div>
+						))}
+					</dl>
+				</Tile>
+			</Sky>
+		</FeatureRow>
 	);
 }
 
 function Pricing({ data }) {
 	return (
-		<section id="pricing" className="scroll-mt-20 px-4 py-24 sm:px-6 lg:px-8">
-			<SectionTitle title="Every feature, with every pack">
-				Credits for the emails you send, and monthly plans for large lists. Your subscribers are always free.
-			</SectionTitle>
-			<div className="mx-auto max-w-5xl">
-				<SliderCredits packs={data.packs} freeMonths={data.freeMonths} initialIndex={1} />
-				<p className="mt-8 text-center text-sm text-muted-foreground">
-					More than {data.packs.at(-1).emails} emails a month?{" "}
-					<a href="mailto:hello@mailasgo.com" className="font-medium text-foreground underline underline-offset-4">
-						Write to us
-					</a>
-				</p>
-			</div>
-		</section>
-	);
-}
-
-const getQuestions = (data) => [
-	[
-		"How do you keep my emails out of spam?",
-		"Every email is signed with DKIM, SPF and DMARC and carries a one-click unsubscribe. A first send to new contacts goes out in steps and stops if bounces climb, and readers who stopped opening are cleaned out of your list. New newsletters start with double opt-in on, so people join only after they confirm by email. We also approve every new account's first campaign by hand.",
-	],
-	[
-		"Why do you charge per email and not per subscriber?",
-		"Because sending is what costs money. Charging by list size makes you pay every month for readers who rarely open. With MailAsGo a quiet month costs nothing, and a big list costs no more to keep.",
-	],
-	["Do my credits expire?", "No. Credits you buy stay on your account until you use them, whether that takes a week or two years."],
-	["What counts as one email?", "One email delivered to one subscriber uses one credit. A campaign to 5,000 subscribers uses 5,000 credits. Test emails to yourself count too."],
-	["Is there a limit on contacts?", "No. Contacts are unlimited. You can have as many subscribers as you like on any pack or plan. You only pay when you email them."],
-	[
-		"How does it work with my AI agent?",
-		"MailAsGo has an MCP server and a full API. ChatGPT and Claude connect with your MailAsGo sign-in; coding agents like Cursor and Codex use an API key. Your agent can write, schedule and send campaigns, manage contacts and read the stats.",
-	],
-	["Can I bring my list from another platform?", "Yes. Export a CSV from beehiiv, Substack, Mailchimp or anywhere else and import it. Everyone on it must have agreed to get your newsletter: you confirm that and say how they signed up. Addresses that can't receive email are left out, and your first send goes out in steps."],
-	["Do I need my own domain?", "Yes, you send from your own domain. We show you each DNS record to add and check it for you."],
-	["What happens when I run out of credits?", "Nothing is lost. Your list, drafts and website stay as they are, and sending waits until you buy more credits."],
-	[
-		"What are the monthly plans for?",
-		`If you send millions of emails a month, a plan costs less per email: ${data.packs
-			.filter((pack) => pack.monthly)
-			.map((pack) => `${pack.emails} emails for ${pack.price}`)
-			.join(" or ")} a month. Unused plan emails reset each month, so packs suit most newsletters better.`,
-	],
-	["Is there a free trial?", `There's no trial, and no subscription to cancel either. The smallest pack is ${data.fromPrice} for ${data.fromEmails} emails, and its credits never expire.`],
-	["Is MailAsGo the same as Mailgo?", `No. ${NOT_MAILGO}`],
-	["Who is behind MailAsGo?", "MailAsGo is run by TK. Write to hello@mailasgo.com with any question and you'll get a reply from a person."],
-];
-
-function Faq({ data }) {
-	return (
-		<section id="faq" className="scroll-mt-20 px-4 py-24 sm:px-6 lg:px-8">
-			<div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-				<div>
-					<h2 className="font-display text-4xl leading-[1.08] font-[480] tracking-[-0.03em] sm:text-5xl">Questions</h2>
-					<p className="mt-4 text-muted-foreground">
-						Something else?{" "}
-						<a href="mailto:hello@mailasgo.com" className="font-medium text-foreground underline underline-offset-4">
-							hello@mailasgo.com
-						</a>
-					</p>
-				</div>
-				<div className="divide-y divide-border/70 border-y border-border/70">
-					{getQuestions(data).map(([question, answer]) => (
-						<details key={question} className="group">
-							<summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-[17px] font-medium [&::-webkit-details-marker]:hidden">
-								{question}
-								<span aria-hidden className="text-xl leading-none text-muted-foreground transition-transform group-open:rotate-45">
-									+
-								</span>
-							</summary>
-							<p className="pb-5 text-pretty text-muted-foreground">{answer}</p>
-						</details>
-					))}
-				</div>
-			</div>
-		</section>
-	);
-}
-
-function FinalCall({ data }) {
-	return (
-		<section className="px-4 pt-16 pb-28 sm:px-6 lg:px-8">
-			<div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-				<div aria-hidden className="mb-10 flex items-center gap-3">
-					<span className="flex size-12 items-center justify-center rounded-2xl border border-border/70 bg-card">
-						<FileUp className="size-5" />
-					</span>
-					<span className="w-16 border-t border-dashed border-muted-foreground/50" />
-					<span className="flex size-12 items-center justify-center rounded-2xl border border-border/70 bg-card">
-						<Users className="size-5" />
-					</span>
-					<span className="w-16 border-t border-dashed border-muted-foreground/50" />
-					<span className="flex size-12 items-center justify-center rounded-2xl bg-foreground text-background">
-						<Mail className="size-5" />
-					</span>
-				</div>
-				<h2 className="font-display text-5xl leading-[1.02] font-[480] tracking-[-0.035em] text-balance sm:text-6xl">
-					Bring your list.
-					<br />
-					Pay for what you send.
-				</h2>
-				<p className="mt-6 max-w-md text-lg text-pretty text-muted-foreground">
-					Import a CSV from any platform. From {data.fromPrice} for {data.fromEmails} emails, and your subscribers are free.
-				</p>
-				<Button asChild size="lg" className="mt-8">
-					<Link href="/signin" data-ml-goal="signup_click" data-ml-goal-place="home_end">
-						Get started
-						<ArrowRight data-icon="inline-end" />
-					</Link>
-				</Button>
+		<section id="pricing" className="wrap scroll-mt-20 py-16 sm:py-24">
+			<SectionTitle title="One price. Every feature.">Your subscribers are always free.</SectionTitle>
+			<SliderCredits packs={data.packs} freeMonths={data.freeMonths} initialIndex={1} />
+			<div className="mt-6 text-center">
+				<LinkMore href="/pricing">See every pack</LinkMore>
 			</div>
 		</section>
 	);

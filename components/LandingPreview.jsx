@@ -49,7 +49,7 @@ export default function LandingPreview() {
 	}, [tab, playing]);
 
 	return (
-		<div className="mx-auto flex w-full max-w-6xl flex-col items-center">
+		<div className="flex w-full flex-col items-center">
 			<div role="tablist" aria-label="MailAsGo, a look inside" className="inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full bg-foreground/[0.045] p-1 ring-1 ring-foreground/[0.06] sm:gap-1">
 				{TABS.map(({ id, label, icon: Icon }) => (
 					<button
@@ -75,7 +75,7 @@ export default function LandingPreview() {
 				))}
 			</div>
 
-			<div className="mt-8 w-full max-w-[62rem] overflow-hidden rounded-2xl border border-border/80 bg-card shadow-[0_40px_120px_-40px_rgb(0_0_0/0.65)]">
+			<div className="mt-8 w-full overflow-hidden rounded-3xl bg-card shadow-[0_0_0_1px_var(--tile-line),0_40px_90px_-50px_rgb(0_0_0/0.6)]">
 				<div className="relative flex h-10 items-center border-b border-border/80 px-4">
 					<span className="flex gap-1.5">
 						{[0, 1, 2].map((dot) => (
@@ -94,32 +94,9 @@ export default function LandingPreview() {
 					</div>
 				</div>
 			</div>
-
-			<p className="mt-10 text-center text-[15px] text-muted-foreground">
-				Everything you see here, your AI agent can do too.{" "}
-				<Link href="/#agents" className="font-medium whitespace-nowrap text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground">
-					See how
-				</Link>
-			</p>
-			<ul className="mt-4 flex flex-wrap justify-center gap-3">
-				{AGENT_LOGOS.map(({ name, src }) => (
-					<li key={name} title={name}>
-						{/* eslint-disable-next-line @next/next/no-img-element -- small static logos */}
-						<img src={src} alt={name} width={36} height={36} className="size-9" />
-					</li>
-				))}
-			</ul>
 		</div>
 	);
 }
-
-const AGENT_LOGOS = [
-	{ name: "ChatGPT", src: "/logos/agents/chatgpt.svg" },
-	{ name: "Claude", src: "/logos/agents/claude.svg" },
-	{ name: "Cursor", src: "/logos/agents/cursor.svg" },
-	{ name: "Codex", src: "/logos/agents/codex.svg" },
-	{ name: "Grok", src: "/logos/agents/grok.svg" },
-];
 
 const TABS = [
 	{ id: "write", label: "Write", icon: PenLine, ms: 9500 },
@@ -555,7 +532,7 @@ const THEMES = [
 		name: "Broadsheet",
 		swatch: ["bg-[#f5f0e8]", "bg-[#e0533d]"],
 		at: 2200,
-		font: "font-display",
+		font: "font-serif",
 		vars: { "--background": "#f5f0e8", "--foreground": "#1a1a1a", "--card": "#fbf8f5", "--muted": "#ebe4d8", "--muted-foreground": "#6b6359", "--border": "#ddd4c4" },
 	},
 	{
