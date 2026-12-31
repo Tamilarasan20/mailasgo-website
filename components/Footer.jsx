@@ -4,12 +4,12 @@ import FormNews from "@/components/FormNews";
 import Link from "@/components/LinkSite";
 import LogoWordmark from "@/components/LogoWordmark";
 import { COMPANY } from "@/lib/legal";
-import { PRODUCT } from "@/lib/navigation";
+import { PRODUCT_PAGES } from "@/lib/navigation";
 import { getNews } from "@/lib/newsletter";
 import { SOURCE_URL } from "@/lib/urls";
 
 const COLUMNS = [
-	{ title: "Product", links: [...PRODUCT, { href: "/pricing", label: "Pricing" }] },
+	{ title: "Products", links: [...PRODUCT_PAGES, { href: "/pricing", label: "Pricing" }] },
 	{
 		title: "Developers",
 		links: [
