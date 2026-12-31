@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 
 // The home page's headline, its second half going through the platforms compared: "85% cheaper than beehiiv".
 // comparisons: from lib/comparisons.js. Someone who asked for less motion keeps the first one, and a screen reader
-// hears one steady sentence instead of the changes.
-export default function HeroHeadline({ comparisons }) {
+// hears one steady sentence instead of the changes. monthlyPrice: the smallest plan's, once monthly plans lead.
+export default function HeroHeadline({ comparisons, monthlyPrice }) {
 	const [index, setIndex] = useState(0);
 
 	useEffect(() => {
@@ -19,7 +19,15 @@ export default function HeroHeadline({ comparisons }) {
 
 	return (
 		<h1 className="display-1">
-			<span className="whitespace-nowrap">Pay-as-you-go</span> newsletters
+			{monthlyPrice ? (
+				<>
+					Newsletters from <span className="whitespace-nowrap">{monthlyPrice} a month</span>
+				</>
+			) : (
+				<>
+					<span className="whitespace-nowrap">Pay-as-you-go</span> newsletters
+				</>
+			)}
 			<span className="sr-only">
 				{" "}
 				up to {best}% cheaper than {comparisons.map((comparison) => comparison.name).join(", ")}

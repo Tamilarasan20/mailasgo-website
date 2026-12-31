@@ -32,7 +32,7 @@ export const metadata = {
 };
 
 const QUESTIONS = [
-	["Can I write before I buy credits?", "Yes. Set up your newsletter, write drafts and preview them first. You need credits when you send."],
+	["Can I write before I pay?", "Yes. Set up your newsletter, write drafts and preview them first. You only pay when you want to send."],
 	["Can I write in HTML?", "Yes. Add an HTML block anywhere in an issue, next to the normal text and pictures."],
 	["Does every issue have to go on my website?", "No. For each issue you choose email, website or both."],
 	["Can I send to only some of my readers?", "Yes. Send to a segment, and leave out up to 5 others. You can also show a part of an issue only to some readers."],

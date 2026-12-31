@@ -28,7 +28,7 @@ export default async function ContactsPage() {
 	const { limit, bringList } = getQuestions(data);
 	return (
 		<main className="overflow-x-clip">
-			<FeatureHero title="Keep every reader. For free." text="Unlimited contacts on every pack. You pay when you email them." place="contacts_hero" second={["/migrate", "Bring your list"]}>
+			<FeatureHero title="Keep every reader. For free." text="Unlimited contacts, always. You pay when you email them." place="contacts_hero" second={["/migrate", "Bring your list"]}>
 				<Sky tone="dawn" className="grid h-[28rem] place-items-center px-5 sm:h-[32rem]">
 					<Tile className="w-full max-w-md rounded-3xl p-5">
 						<div className="flex items-end justify-between border-b border-border pb-4">

@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { getComparisons } from "../lib/comparisons.js";
+import { splitOffers } from "../lib/offers.js";
+import { getQuestions } from "../lib/questions.js";
 import { formatDeliveryRate, formatSmallPercent } from "../lib/format.js";
 import { readSiteData } from "../lib/site-data-rules.js";
 import { APP_URL, getAppHref } from "../lib/urls.js";
@@ -15,6 +17,19 @@ test("the snapshot is complete, and every checkout link goes to the app", () => 
 		assert.ok(pack.href.startsWith(`${APP_URL}/billing/`), pack.href);
 		for (const period of Object.values(pack.periods ?? {})) assert.ok(period === null || period.href.startsWith(`${APP_URL}/billing/`));
 	}
+});
+
+test("monthly plans lead once the app sells one as small as the smallest pack, not before", () => {
+	const today = readSiteData(SNAPSHOT, APP_URL);
+	assert.equal(today.monthlyFrom, null);
+	assert.match(getQuestions(today).monthly[1], /millions of emails a month/);
+
+	const small = { ...SNAPSHOT.packs.find((pack) => pack.monthly), key: "20k", emails: "20,000", price: "$10" };
+	const { once, monthly } = splitOffers(SNAPSHOT.packs);
+	const later = readSiteData({ ...SNAPSHOT, packs: [...once, small, ...monthly] }, APP_URL);
+	assert.equal(later.monthlyFrom.price, "$10");
+	assert.match(getQuestions(later).monthly[1], /from \$10 for 20,000 emails a month/);
+	assert.match(getQuestions(later).trial[1], /\$10 a month/);
 });
 
 test("an incomplete answer is refused rather than shown without a price", () => {

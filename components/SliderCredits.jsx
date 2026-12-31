@@ -3,23 +3,33 @@
 import { useId, useState } from "react";
 import { Check, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { splitOffers } from "@/lib/offers";
 import { cn } from "@/lib/utils";
 
 // The credit packs and monthly plans as SliderPricing shows plans: bars by price, a slider across them, and the picked
 // stop's price and button beside them. packs: display-ready values from the billing page, smallest first; a stop with
 // `monthly` is a monthly plan, `isCurrent` the one running, with its price for each billing period in `periods` (year
-// is null until its Dodo product exists). The Monthly/Yearly switch shows on a plan that can be billed yearly. The
-// links aren't <Link>s: a prefetch would start a checkout.
+// is null until its Dodo product exists). The Monthly/Yearly switch shows on a plan that can be billed yearly. Once
+// monthly leads (splitOffers), the plans and the packs each get a tab, monthly first. The links aren't <Link>s: a
+// prefetch would start a checkout.
 export default function SliderCredits({ packs, initialIndex = 0, freeMonths }) {
 	const id = useId();
-	const [index, setIndex] = useState(initialIndex);
+	const { monthly, once, monthlyLeads } = splitOffers(packs);
+	const [kind, setKind] = useState("monthly");
+	const [picked, setPicked] = useState({});
 	const [period, setPeriod] = useState("month");
 	const view = (stop) => (stop.periods ? (stop.periods[period] ?? stop.periods.month) : stop);
-	const pack = packs[index];
+	const tab = monthlyLeads ? kind : "all";
+	const stops = { monthly, once, all: packs }[tab];
+	const current = stops.findIndex((stop) => stop.isCurrent);
+	const first = current >= 0 ? current : monthlyLeads ? 0 : initialIndex;
+	const index = Math.min(picked[tab] ?? first, stops.length - 1);
+	const setIndex = (next) => setPicked((before) => ({ ...before, [tab]: next }));
+	const pack = stops[index];
 	const shown = view(pack);
 	const isYearly = Boolean(pack.periods?.year) && period === "year";
-	const lastIndex = packs.length - 1;
-	const barWidth = (100 - lastIndex * BAR_GAP) / packs.length;
+	const lastIndex = stops.length - 1;
+	const barWidth = (100 - lastIndex * BAR_GAP) / stops.length;
 	const step = barWidth + BAR_GAP;
 
 	return (
@@ -27,31 +37,18 @@ export default function SliderCredits({ packs, initialIndex = 0, freeMonths }) {
 			<div className="@container flex flex-col p-6 sm:p-9">
 				<div className="flex flex-col-reverse items-start gap-8 @sm:flex-row @sm:flex-wrap @sm:items-center @sm:justify-between @sm:gap-4">
 					<label htmlFor={`${id}-emails`} className="text-sm font-medium">
-						Emails
+						{pack.monthly ? "Emails a month" : "Emails"}
 					</label>
+					{monthlyLeads && <Switch name={`${id}-kind`} legend="How to pay" options={KINDS} value={kind} onChange={setKind} />}
 					{pack.periods?.year && (
-						<fieldset className="inline-flex items-center gap-1 rounded-xl bg-muted/70 p-1">
-							<legend className="sr-only">Plan billing</legend>
-							{PERIODS.map(({ value, label }) => (
-								<label
-									key={value}
-									className="flex h-8 cursor-pointer items-center gap-2 rounded-lg px-3 text-sm font-medium whitespace-nowrap text-muted-foreground transition-[color,background-color,box-shadow] duration-150 select-none hover:text-foreground has-checked:bg-background has-checked:text-foreground has-checked:shadow-border has-focus-visible:ring-3 has-focus-visible:ring-ring/50 dark:has-checked:bg-muted"
-								>
-									<input
-										type="radio"
-										name={`${id}-period`}
-										value={value}
-										checked={period === value}
-										onChange={() => setPeriod(value)}
-										className="sr-only"
-									/>
-									{label}
-									{value === "year" && (
-										<span className="text-xs font-normal text-emerald-600 dark:text-emerald-400">{freeMonths} months free</span>
-									)}
-								</label>
-							))}
-						</fieldset>
+						<Switch
+							name={`${id}-period`}
+							legend="Plan billing"
+							options={PERIODS}
+							value={period}
+							onChange={setPeriod}
+							notes={{ year: `${freeMonths} months free` }}
+						/>
 					)}
 				</div>
 
@@ -64,13 +61,13 @@ export default function SliderCredits({ packs, initialIndex = 0, freeMonths }) {
 
 				<div className="mt-auto pt-8">
 					<div aria-hidden="true" className="relative h-32 sm:h-36">
-						{packs.map((stop, stopIndex) => (
+						{stops.map((stop, stopIndex) => (
 							<button
 								key={stop.key}
 								type="button"
 								tabIndex={-1}
 								onClick={() => setIndex(stopIndex)}
-								style={{ left: `${stopIndex * step}%`, width: `${barWidth}%`, height: `${Math.max(stop.bar, 0.28) * 100}%` }}
+								style={{ left: `${stopIndex * step}%`, width: `${barWidth}%`, height: `${Math.max((stopIndex + 1) / stops.length, 0.28) * 100}%` }}
 								className={cn(
 									"absolute bottom-0 flex cursor-pointer justify-center rounded-t-xl pt-2 text-[10px] font-semibold tracking-tight tabular-nums transition-colors duration-200 @2xs:text-[11px] @sm:text-xs @sm:tracking-normal",
 									stopIndex === index
@@ -94,11 +91,11 @@ export default function SliderCredits({ packs, initialIndex = 0, freeMonths }) {
 						value={index}
 						onChange={(event) => setIndex(Number(event.target.value))}
 						aria-valuetext={pack.monthly ? `${pack.emails} emails a month for ${pack.price}` : `${pack.emails} emails for ${pack.price}`}
-						style={{ "--ratio": index / lastIndex, marginLeft: `calc(${barWidth / 2}% - 0.875rem)`, width: `calc(${100 - barWidth}% + 1.75rem)` }}
+						style={{ "--ratio": lastIndex > 0 ? index / lastIndex : 0, marginLeft: `calc(${barWidth / 2}% - 0.875rem)`, width: `calc(${100 - barWidth}% + 1.75rem)` }}
 						className="slider-plans mt-3"
 					/>
 					<div className="relative mt-2 h-8">
-						{packs.map((stop, stopIndex) => (
+						{stops.map((stop, stopIndex) => (
 							<button
 								key={stop.key}
 								type="button"
@@ -161,6 +158,24 @@ export default function SliderCredits({ packs, initialIndex = 0, freeMonths }) {
 	);
 }
 
+export function Switch({ name, legend, options, value: checked, onChange, notes = {} }) {
+	return (
+		<fieldset className="inline-flex items-center gap-1 rounded-xl bg-muted/70 p-1">
+			<legend className="sr-only">{legend}</legend>
+			{options.map(({ value, label }) => (
+				<label
+					key={value}
+					className="flex h-8 cursor-pointer items-center gap-2 rounded-lg px-3 text-sm font-medium whitespace-nowrap text-muted-foreground transition-[color,background-color,box-shadow] duration-150 select-none hover:text-foreground has-checked:bg-background has-checked:text-foreground has-checked:shadow-border has-focus-visible:ring-3 has-focus-visible:ring-ring/50 dark:has-checked:bg-muted"
+				>
+					<input type="radio" name={name} value={value} checked={checked === value} onChange={() => onChange(value)} className="sr-only" />
+					{label}
+					{notes[value] && <span className="text-xs font-normal text-emerald-600 dark:text-emerald-400">{notes[value]}</span>}
+				</label>
+			))}
+		</fieldset>
+	);
+}
+
 function getButtonLabel(pack, shown) {
 	if (!pack.monthly) return "Buy credits";
 	if (shown.href.endsWith("/manage")) return pack.isCurrent ? "Manage plan" : "Change plan";
@@ -170,8 +185,13 @@ function getButtonLabel(pack, shown) {
 function getPriceNote(pack, shown, isYearly) {
 	if (!pack.monthly) return "Paid once, no subscription";
 	if (isYearly) return `${shown.monthly} a month, billed yearly`;
-	return "Billed monthly";
+	return "Billed monthly, cancel any time";
 }
+
+export const KINDS = [
+	{ value: "monthly", label: "Monthly" },
+	{ value: "once", label: "Pay once" },
+];
 
 const PERIODS = [
 	{ value: "month", label: "Monthly" },

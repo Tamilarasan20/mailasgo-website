@@ -1,17 +1,18 @@
-import { ChevronRight, Globe, Infinity as InfinityIcon, Mail, Users, Workflow } from "lucide-react";
+import { CalendarX, ChevronRight, Globe, Infinity as InfinityIcon, Mail, Users, Workflow } from "lucide-react";
 import Link from "@/components/LinkSite";
 import Sky from "@/components/Sky";
 import { Tile } from "@/components/Tiles";
 import { Button } from "@/components/ui/button";
 
-// The end of every page: the smallest pack, ready to buy. place: where the click came from, for the numbers.
-export default function CallToAction({ data, place, title = "Pay only for what you send." }) {
+// The end of every page: the smallest plan or pack, ready to buy. place: where the click came from, for the numbers.
+export default function CallToAction({ data, place, title = "Pay for emails, not for people." }) {
+	const plan = data.monthlyFrom;
 	const included = [
-		[Mail, `${data.fromEmails} emails`],
+		[Mail, plan ? `${plan.emails} emails a month` : `${data.fromEmails} emails`],
 		[Users, "Unlimited contacts"],
 		[Workflow, "Automations and AI agents"],
 		[Globe, "Your own newsletter website"],
-		[InfinityIcon, "Credits never expire"],
+		plan ? [CalendarX, "Cancel any time"] : [InfinityIcon, "Credits never expire"],
 	];
 	return (
 		<section className="wrap pt-10 pb-20 sm:pb-28">
@@ -19,9 +20,12 @@ export default function CallToAction({ data, place, title = "Pay only for what y
 				<h2 className="display-2">{title}</h2>
 				<Tile className="w-full max-w-sm rounded-3xl p-6 lg:justify-self-end">
 					<p className="flex justify-between text-[15px] font-medium">
-						Smallest pack <span className="text-muted-foreground">Paid once</span>
+						{plan ? "Smallest plan" : "Smallest pack"} <span className="text-muted-foreground">{plan ? "Monthly" : "Paid once"}</span>
 					</p>
-					<p className="mt-3 font-display text-5xl font-[450] tracking-[-0.03em]">{data.fromPrice}</p>
+					<p className="mt-3 font-display text-5xl font-[450] tracking-[-0.03em]">
+						{plan ? plan.price : data.fromPrice}
+						{plan && <span className="text-lg tracking-normal text-muted-foreground"> a month</span>}
+					</p>
 					<Button asChild size="lg" className="mt-5 w-full">
 						<Link href="/signin" data-ml-goal="signup_click" data-ml-goal-place={place}>
 							Get started

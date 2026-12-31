@@ -129,7 +129,7 @@ export default async function AiPage() {
 				questions={[
 					agent,
 					["Can my agent send without asking me?", "Not unless you allow it. A send waits for your approval until you turn that off yourself."],
-					["Does it cost extra?", "No. The MCP server and the API come with every pack. You only use credits for the emails you send."],
+					["Does it cost extra?", "No. The MCP server and the API are always included. You only pay for the emails you send."],
 					["Which ChatGPT plans can connect?", "ChatGPT decides that. Connecting your own MCP server with full access needs a Business, Enterprise or Edu plan on the web."],
 				]}
 			/>

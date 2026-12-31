@@ -17,11 +17,19 @@ import StatsDelivery from "@/components/StatsDelivery";
 import { Flow, Tile, TileRow } from "@/components/Tiles";
 import { getComparisons } from "@/lib/comparisons";
 import { getSiteSchema } from "@/lib/identity";
+import { getOfferFor, splitOffers } from "@/lib/offers";
 import { getQuestions } from "@/lib/questions";
 import { getSiteData } from "@/lib/site-data";
 
 export async function generateMetadata() {
 	const data = await getSiteData();
+	if (data.monthlyFrom) {
+		return {
+			title: { absolute: `MailAsGo · Newsletters from ${data.monthlyFrom.price} a month, unlimited subscribers` },
+			description: `Send ${data.monthlyFrom.emails} emails a month for ${data.monthlyFrom.price}, with unlimited contacts and every feature. Or pay once for credits that never expire.`,
+			alternates: { canonical: "/" },
+		};
+	}
 	return {
 		title: { absolute: "MailAsGo · Pay-as-you-go newsletters with unlimited subscribers" },
 		description: `Pay-as-you-go email for newsletters. Credits never expire and contacts are unlimited. From ${data.fromPrice} for ${data.fromEmails} emails.`,
@@ -52,7 +60,7 @@ export default async function HomePage() {
 			<Pricing data={data} />
 			<MoveFrom />
 			<Faq questions={Object.values(questions)} />
-			<CallToAction data={data} place="home_end" title="Bring your list. Pay for what you send." />
+			<CallToAction data={data} place="home_end" title="Bring your list. Pay for email, not people." />
 		</main>
 	);
 }
@@ -61,9 +69,11 @@ function Hero({ data }) {
 	return (
 		<section className="wrap grid items-center gap-10 pt-10 pb-16 sm:pt-14 sm:pb-24 lg:grid-cols-[1.08fr_1fr] lg:gap-12">
 			<div>
-				<HeroHeadline comparisons={getComparisons(data.dearestRateCents)} />
+				<HeroHeadline comparisons={getComparisons(data.dearestRateCents)} monthlyPrice={data.monthlyFrom?.price} />
 				<p className="mt-6 max-w-md text-lg text-muted-foreground sm:text-xl">
-					Buy emails once, use them whenever you send. From {data.fromPrice} for {data.fromEmails} emails.
+					{data.monthlyFrom
+						? "Unlimited contacts and every feature. Pay monthly, or once."
+						: `Buy emails once, use them whenever you send. From ${data.fromPrice} for ${data.fromEmails} emails.`}
 				</p>
 				<StartButtons place="hero" second={["/pricing", "See pricing"]} className="mt-8" />
 				<div className="mt-10 flex items-center gap-4 text-[15px] text-muted-foreground">
@@ -119,7 +129,7 @@ function Parts() {
 	];
 	return (
 		<section className="wrap py-16 sm:py-24">
-			<SectionTitle title="Newsletters, automations, contacts." soft="One pack covers it." />
+			<SectionTitle title="Newsletters, automations, contacts." soft="All in one place." />
 			<ul className="grid gap-3 lg:grid-cols-3">
 				{parts.map(({ href, tone, title, text, drawing }) => (
 					<li key={href}>
@@ -203,7 +213,7 @@ function InTheBox() {
 	return (
 		<section id="features" className="wrap scroll-mt-20 py-16 sm:py-24">
 			<h2 className="display-2">
-				Everything in the box. <span className="text-muted-foreground">With every pack.</span>
+				Everything in the box. <span className="text-muted-foreground">Always included.</span>
 			</h2>
 			<div className="mt-10 grid gap-x-12 gap-y-10 sm:mt-14 md:grid-cols-3">
 				{BOX.map(({ title, links }) => (
@@ -227,17 +237,19 @@ function InTheBox() {
 }
 
 function PerEmail({ data }) {
+	const { monthlyFrom } = data;
+	const plan = monthlyFrom && getOfferFor(splitOffers(data.packs).monthly, 40_000);
 	return (
 		<FeatureRow
 			title="Pay for emails,"
 			soft="not for people."
 			text="Other platforms charge for the size of your list. Here a big list costs nothing to keep."
 			points={[
-				[Coins, `Buy a pack, from ${data.fromPrice}`],
-				[Send, "One email to one reader uses one credit"],
-				[CircleCheck, "Top up when you run low, or don't"],
+				[Coins, monthlyFrom ? `Pick a plan, from ${monthlyFrom.price} a month` : `Buy a pack, from ${data.fromPrice}`],
+				[Send, monthlyFrom ? "Your emails refill every month" : "One email to one reader uses one credit"],
+				[CircleCheck, monthlyFrom ? "Or pay once, for credits that never expire" : "Top up when you run low, or don't"],
 			]}
-			more={["/pricing", "How credits work"]}
+			more={["/pricing", "How it works"]}
 			flip
 		>
 			<Sky tone="day" className="grid place-items-center px-5 py-14 sm:px-12 sm:py-20">
@@ -248,7 +260,7 @@ function PerEmail({ data }) {
 							["Subscribers", "40,000"],
 							["Issues a month", "1"],
 							["Emails a month", "40,000"],
-							["A 75,000 pack lasts", "Almost 2 months"],
+							plan ? [`The ${plan.emails} plan`, `${plan.price} a month`] : ["A 75,000 pack lasts", "Almost 2 months"],
 							["Cost of keeping the list", "$0"],
 						].map(([label, value]) => (
 							<div key={label} className="flex justify-between gap-4 py-3.5 text-[15px]">
@@ -269,7 +281,7 @@ function Pricing({ data }) {
 			<SectionTitle title="One price. Every feature.">Your subscribers are always free.</SectionTitle>
 			<SliderCredits packs={data.packs} freeMonths={data.freeMonths} initialIndex={1} />
 			<div className="mt-6 text-center">
-				<LinkMore href="/pricing">See every pack</LinkMore>
+				<LinkMore href="/pricing">See every price</LinkMore>
 			</div>
 		</section>
 	);
